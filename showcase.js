@@ -32,9 +32,6 @@
     { title: 'ArtsConnection', blurb: 'a redesign that gets NYC schools to the right arts program. In progress',
       accent: '#cc2f1c', year: '2026', page: 'arts', tags: ['Nonprofit', 'Responsive web'],
       media: { kind: 'image', ar: 1.5, src: './arts/card-arts.webp?v=1' } },
-    { title: 'Keystone', blurb: 'an AI-powered fraud model that tells you why it stopped you',
-      accent: '#5b7f9a', year: '2023', page: 'pay', tags: ['Fintech', 'AI trust'],
-      media: { kind: 'video', ar: 0.653, src: './pay/card-keystone.mp4?v=3', poster: './pay/card-keystone-poster.webp?v=3' } },
     { title: 'EcoBites', blurb: 'free food from nearby pantries, reserved on any device and driven over by a neighbour',
       accent: '#0d7049', year: '2024', page: 'eco', tags: ['Civic tech', 'Two-sided service'],
       media: { kind: 'video', ar: 1.55, src: './eco/card-ecobites.mp4?v=3', poster: './eco/card-ecobites-poster.webp?v=3' } }
