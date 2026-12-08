@@ -107,11 +107,14 @@
     LINKS.forEach((x) => row(x, '&#8599;'));
     rail.appendChild(el('div', 'lx-sig', '&copy;2026 Designed and coded by Thanvi'));
 
-    // two columns, each as tall as its own cards: 1 and 3 on the left, 2 and 4 on
-    // the right, the way a masonry of mixed heights falls
+    // One grid, filled in list order: across the row, then down. It used to be
+    // two column elements packed 1-3 left and 2-4 right, which is how a masonry
+    // of mixed heights has to fall — but that put the third card above the
+    // second once the grid collapsed to one column on a phone, and the covers no
+    // longer have mixed heights anyway (they are all about 3:2 since the one
+    // portrait card left). So the list order is now the reading order at every
+    // width, and the list is the only place to change it.
     const grid = el('div', 'lx-grid');
-    const cols = [el('div', 'lx-col'), el('div', 'lx-col')];
-    grid.append(cols[0], cols[1]);
     const cards = projects.map((p, i) => {
       const m = p.media;
       const inner = m.kind === 'video'
@@ -134,7 +137,7 @@
       const v = a.querySelector('video');
       if (v) { v.muted = true; playWhenSeen(v); }
       a.addEventListener('pointerenter', () => { st.hover = p; syncAccent(true); });
-      cols[i % 2].appendChild(a);
+      grid.appendChild(a);
       return a;
     });
 
