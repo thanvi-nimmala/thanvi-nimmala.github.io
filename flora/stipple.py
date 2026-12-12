@@ -6,8 +6,8 @@ recurved tips that catch the light. Only at the very end is the greyscale run
 through Floyd-Steinberg, which is what turns a smooth gradient into a field of
 dots that gets denser where the flower is darker.
 
-The dots are then tinted by the tone underneath them — deep magenta in the
-throat, pink at the tips, green down the stem — so it reads as a coloured
+The dots are then tinted by the tone underneath them: deep
+magenta in the throat, pink at the tips, green down the stem, so it reads as a coloured
 drawing made of dots rather than a halftone of a photograph.
 """
 import math

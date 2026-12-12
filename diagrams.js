@@ -13,7 +13,7 @@
 //     stylesheet injected into the head, keyed off nth-of-type rather than off
 //     anything this script would have to keep writing back onto the DOM.
 //  2. The flow's delays are measured, not guessed. Its steps are not the same
-//     height — Permissions is three times the height of "User signs in" — so a
+//     height (Permissions is three times the height of "User signs in") so a
 //     flat stagger drifts away from the line almost immediately. Each dot's
 //     centre is read as a fraction of the line's own span and turned into its
 //     delay, which is why the line arrives exactly as the dot lights. The line

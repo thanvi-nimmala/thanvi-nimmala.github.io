@@ -1,6 +1,6 @@
 # thanvi-nimmala.github.io
 
-Portfolio of Thanvi Nimmala — product designer.
+Portfolio of Thanvi Nimmala, product designer.
 
 Plain static site: no build step, no dependencies. `index.html` holds the landing
 and the four case studies; the behaviour is split across small scripts

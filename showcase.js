@@ -1,4 +1,4 @@
-// Landing — a rail of type beside a grid of project cards, after jennwchoi.com.
+// Landing: a rail of type beside a grid of project cards, after jennwchoi.com.
 //
 // The left rail says who she is and where to go and stays put; the work scrolls
 // past it as two staggered columns of cards. Clicking a cover morphs it into the
@@ -18,7 +18,7 @@
   window.__showcaseInit = true;
 
   // Two shelves. Work is the hired-designer case: a brief, a team, a result.
-  // Play is the work that answers to nobody — made because it was interesting.
+  // Play is the work that answers to nobody, made because it was interesting.
   // They share the rail and the grid; only the list changes.
   const WORK = [
     // Each card shows the thing itself rather than a cover: the ones that are
@@ -110,7 +110,7 @@
 
     // One grid, filled in list order: across the row, then down. It used to be
     // two column elements packed 1-3 left and 2-4 right, which is how a masonry
-    // of mixed heights has to fall — but that put the third card above the
+    // of mixed heights has to fall, but that put the third card above the
     // second once the grid collapsed to one column on a phone, and the covers no
     // longer have mixed heights anyway (they are all about 3:2 since the one
     // portrait card left). So the list order is now the reading order at every
@@ -200,8 +200,8 @@
       [1, 3, 5].map((i) => parseInt(p.accent.substr(i, 2), 16)).join(','));
   }
 
-  // Chrome records a scroll offset against every history entry — including the
-  // ones a hash change creates — and restores it about a second after the view
+  // Chrome records a scroll offset against every history entry (including the
+  // ones a hash change creates) and restores it about a second after the view
   // swaps, which undoes any reset we do at navigation time. We keep the offset
   // ourselves (the landing in st.scroll, every other view at its top), so take
   // the browser out of it.
@@ -209,7 +209,7 @@
 
   // Which view a hash names, or null if it names something inside the current one.
   // The case-study scroll-spy rewrites the hash to #s3, #e4 and so on as you read,
-  // and an index link points at the same — neither is a change of page.
+  // and an index link points at the same: neither is a change of page.
   const PAGES = new Set(ALL.map((p) => p.page));
   function pageOf(hash) {
     const shelf = shelfOf(hash);
@@ -264,7 +264,7 @@
   const loop = () => { sync(); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 
-  // Build once up front rather than waiting on the first animation frame — a tab
+  // Build once up front rather than waiting on the first animation frame. A tab
   // loaded in the background gets no frames until it is focused, and the landing
   // should not depend on that to exist.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);

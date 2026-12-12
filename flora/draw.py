@@ -146,8 +146,8 @@ def to_png(cov, tone, mat, path, scale=2, grain=0.10, seed=7):
     img.save(path)
     return img.size, int((dots == 1).sum())
 
-# Only the open state ships. Both scenes still draw their closed version — the
-# spindle buds lilies carry before they open — because that is half of what the
+# Only the open state ships. Both scenes still draw their closed version (the
+# spindle buds lilies carry before they open) because that is half of what the
 # plant is; pass False to build() to get them back.
 if __name__ == '__main__':
     for art, build, flip in (('lily-left',  scene,   True),

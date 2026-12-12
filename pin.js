@@ -5,7 +5,7 @@
 // each covering the last, with a caption swapping sides in time with them.
 // Adapted from the pinned sequence in the template Thanvi's coach shared.
 //
-// Everything is driven from markup — pin.js reads whatever layers and captions a
+// Everything is driven from markup: pin.js reads whatever layers and captions a
 // `.pin` contains, so adding one to another case study is pure HTML:
 //
 //   <div class="pin">
@@ -19,7 +19,7 @@
 //
 // The case studies are React-rendered, but these elements carry no `{{ }}`
 // bindings, so the runtime writes their style once at mount and never touches it
-// again — which leaves the inline styles set here safe to persist.
+// again, which leaves the inline styles set here safe to persist.
 (() => {
   'use strict';
   if (window.__pinInit) return;   // the runtime executes helmet scripts twice

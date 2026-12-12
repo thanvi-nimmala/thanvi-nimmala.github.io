@@ -1,8 +1,7 @@
 """A photograph put through the same treatment as the lilies.
 
 Greyscale, a little blur to take the sensor noise out, then the levels pulled
-so the picture is light enough to survive being reduced to dots — a dark frame
-dithers into a solid mass. Floyd-Steinberg after that.
+so the picture is light enough to survive being reduced to dots: a dark frame dithers into a solid mass. Floyd-Steinberg after that.
 
 The dots are the page's ink rather than its magenta: the dither is what ties
 this to the lilies, not the colour, and keeping the photograph neutral leaves

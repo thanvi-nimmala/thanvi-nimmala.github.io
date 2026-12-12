@@ -1,8 +1,8 @@
-// The lilies — one in the work page's rail, two in the about page's corners.
+// The lilies: one in the work page's rail, two in the about page's corners.
 //
 // None of them is drawn here. The art is a set of images under flora/: a lily
-// rendered in continuous tone — veins, speckles, a dark throat, the stamens
-// clustered at the throat — and then run through Floyd-Steinberg, so it is a
+// rendered in continuous tone (veins, speckles, a dark throat, the stamens
+// clustered at the throat) and then run through Floyd-Steinberg, so it is a
 // field of dots that thickens where the flower is dark, tinted by what it is:
 // magenta through the tepals, green down the stem. flora/draw.py is the source.
 //
@@ -16,7 +16,7 @@
 
   // The work page's rail wants the stalk entering from the left, the about
   // page's bottom right corner from the right, and its bottom left a second,
-  // younger bunch — one flower open where the other has two. The art is
+// younger bunch, one flower open where the other has two. The art is
   // mirrored in the generator rather than flipped in CSS, so the light still
   // falls from the upper left in all of them.
   const BEDS = [

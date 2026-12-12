@@ -1,13 +1,13 @@
-// Opening sequence — the name fills from the bottom up.
+// Opening sequence: the name fills from the bottom up.
 //
 // A full-screen white panel with the name set in the display serif, drawn twice:
 // a faint copy underneath, and an ink copy clipped to a line that rises through
 // it. When the line reaches the top the panel clears and the site is already
 // there underneath.
 //
-// This is jennwchoi.com's intro mechanic — her logo mark is two stacked masked
-// spans, the ink one a gradient that fills bottom-up as --logo-fill goes 0→100%
-// — translated to type, and clipped rather than masked so it works on text.
+// This is jennwchoi.com's intro mechanic: her logo mark is two stacked masked
+// spans, the ink one a gradient that fills bottom-up as --logo-fill goes 0→100%,
+// translated to type, and clipped rather than masked so it works on text.
 //
 // Plays on every load. Skips entirely under prefers-reduced-motion, and can be
 // dismissed with a click or any key. ?intro=hold builds it paused so it can be

@@ -1,6 +1,6 @@
-// Hover scramble — Aino-style character decode on mono UI text.
+// Hover scramble: Aino-style character decode on mono UI text.
 // Applies to DM Mono labels, nav, index links and buttons.
-// Deliberately NOT applied to display type (Archivo) — project names and headings stay still.
+// Deliberately NOT applied to display type (Archivo). Project names and headings stay still.
 (() => {
   'use strict';
 
@@ -26,8 +26,8 @@
     const trimmed = txt.trim();
     if (trimmed.length === 0 || txt.length > 64) return false;
     if (/^\d{2}:\d{2}:\d{2}/.test(trimmed)) return false; // live clock
-    // explicit opt-in, for text that should decode regardless of its typeface —
-    // the landing's project names are Archivo, which the font check would skip
+    // explicit opt-in, for text that should decode regardless of its typeface:
+  // the landing's project names are Archivo, which the font check would skip
     if (el.hasAttribute('data-scramble')) return true;
     return /dm mono/i.test(getComputedStyle(el).fontFamily || '');
   }
