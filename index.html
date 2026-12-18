@@ -111,6 +111,19 @@ html.on-landing{background:#fff}
    order on the page is the order of the list in showcase.js */
 .lx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 16px;align-items:start}
 .lx-card{position:relative;display:block;text-decoration:none;color:#1a1815}
+/* the filter: a row of pills across the top of the grid, spanning both columns */
+.lx-filter{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:-24px}
+.lx-filter button{display:inline-flex;align-items:baseline;gap:7px;cursor:pointer;
+  font:400 13px/1 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:-.3px;color:var(--jc-grey);
+  background:transparent;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  padding:9px 14px;border-radius:999px;transition:color .2s,background .2s,box-shadow .2s}
+.lx-filter button i{font:400 11px/1 ui-monospace,'SF Mono','DM Mono',monospace;font-style:normal;color:var(--jc-faint)}
+.lx-filter button:hover{color:#1a1815;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.lx-filter button[aria-pressed="true"]{background:#1a1815;color:#fff;box-shadow:none}
+.lx-filter button[aria-pressed="true"] i{color:rgba(255,255,255,.6)}
+.lx-filter button:focus-visible{outline:2px solid #456525;outline-offset:2px}
+.lx-card[hidden]{display:none}
+
 .gi-cover{position:relative;display:block;width:100%;overflow:hidden;
   background:#f1efec;border-radius:0}
 .gi-cover > video,.gi-cover > img{position:absolute;inset:0;display:block;
@@ -971,7 +984,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
   .op-brow{display:flex;flex-wrap:wrap;gap:10px}.op-brow .op-blab{flex-basis:100%}.op-bhead{display:none}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
-</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=92" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
+</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=94" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
 <script src="./flora.js?v=1" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">

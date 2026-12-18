@@ -24,30 +24,42 @@
     // Each card shows the thing itself rather than a cover: the ones that are
     // better in motion play, the one that is about a composed page holds still.
     { title: 'New Craft Society', blurb: 'a tool that makes design process visible. 100+ beta signups',
-      accent: '#456525', year: '2026', page: 'ncs', tags: ['Design tooling', '0\u21921'],
+      accent: '#456525', year: '2026', page: 'ncs', skills: ['ux','systems','research','code'], tags: ['Design tooling', '0\u21921'],
       media: { kind: 'video', ar: 1.5, src: './deck/card-ncs-home.mp4?v=2', poster: './deck/card-ncs-home-poster.webp?v=2' } },
     { title: 'Rebound', blurb: 'a travel app that saves the whole group trip when one flight is cancelled',
       // the app's own primary, sampled from the build: calm blue on warm paper
-      accent: '#1f5585', year: '2026', page: 'reb', tags: ['Travel', '0→1'],
+      accent: '#1f5585', year: '2026', page: 'reb', skills: ['ux','systems','research'], tags: ['Travel', '0→1'],
       media: { kind: 'image', ar: 1.5, src: './rebound/card.webp?v=1' } },
     { title: 'ArtsConnection', blurb: 'a redesign that gets NYC schools to the right arts program. In progress',
-      accent: '#cc2f1c', year: '2026', page: 'arts', tags: ['Nonprofit', 'Responsive web'],
+      accent: '#cc2f1c', year: '2026', page: 'arts', skills: ['ux','research','a11y'], tags: ['Nonprofit', 'Responsive web'],
       media: { kind: 'image', ar: 1.5, src: './arts/card-arts.webp?v=1' } },
     { title: 'Optika', blurb: 'a prescription eyewear brand built from the mark up, with a style guide to hold it',
       // the brand's own oxblood, the primary in its style guide
-      accent: '#6f0406', year: '2026', page: 'opt', tags: ['Brand identity', 'Design system'],
+      accent: '#6f0406', year: '2026', page: 'opt', skills: ['brand','systems','a11y'], tags: ['Brand identity', 'Design system'],
       media: { kind: 'image', ar: 1.5, src: './optika/card-optika.webp?v=2' } },
     { title: 'EcoBites', blurb: 'free food from nearby pantries, reserved on any device and driven over by a neighbour',
-      accent: '#0d7049', year: '2024', page: 'eco', tags: ['Civic tech', 'Two-sided service'],
+      accent: '#0d7049', year: '2024', page: 'eco', skills: ['ux','research','a11y'], tags: ['Civic tech', 'Two-sided service'],
       // the two surfaces as they actually look: the shelf you browse on the web,
       // and the route a driver claims on their phone, one order apart
       media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=1' } }
   ];
   const PLAY = [
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
-      accent: '#8a1f6a', year: '2025', page: 'net', tags: ['Curation', 'Net art'],
+      accent: '#8a1f6a', year: '2025', page: 'net', skills: ['code'], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
                poster: './netart/card-netart-poster.webp?v=4' } }
+  ];
+  // The filter above the grid, for someone scanning for one kind of work. Each
+  // project lists its keys in `skills`, taken from the Role and Skills lines of
+  // its own case study, so a filter never claims more than the page shows.
+  const FILTERS = [
+    { k: 'all', t: 'All' },
+    { k: 'ux', t: 'UX design' },
+    { k: 'brand', t: 'Brand identity' },
+    { k: 'systems', t: 'Design systems' },
+    { k: 'research', t: 'Research' },
+    { k: 'a11y', t: 'Accessibility' },
+    { k: 'code', t: 'Built in code' }
   ];
   const ALL = WORK.concat(PLAY);
   const SHELF = { work: WORK, play: PLAY };
@@ -63,7 +75,7 @@
     { t: 'LinkedIn', href: 'https://www.linkedin.com/in/thanvi-nimmala/', ext: true }
   ];
 
-  const st = { hover: null, el: null, accent: null, scroll: { work: 0, play: 0 } };
+  const st = { filter: 'all', hover: null, el: null, accent: null, scroll: { work: 0, play: 0 } };
   window.__stage = st;
 
   // The hash is the authority, not a DOM marker: hashchange fires before the
@@ -122,6 +134,12 @@
     // portrait card left). So the list order is now the reading order at every
     // width, and the list is the only place to change it.
     const grid = el('div', 'lx-grid');
+    // only offer a filter that has something behind it on this shelf
+    const offer = FILTERS.filter((f) => f.k === 'all' || projects.some((p) => p.skills.includes(f.k)));
+    const bar = el('div', 'lx-filter');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Filter projects');
+    if (offer.length > 2) grid.appendChild(bar);
     const cards = projects.map((p, i) => {
       const m = p.media;
       const inner = m.kind === 'video'
@@ -147,6 +165,23 @@
       grid.appendChild(a);
       return a;
     });
+
+    const apply = (k) => {
+      st.filter = k;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+      cards.forEach((a, i) => { a.hidden = k !== 'all' && !projects[i].skills.includes(k); });
+    };
+    offer.forEach((f) => {
+      const b = el('button', '', '<span></span><i></i>');
+      b.type = 'button';
+      b.dataset.k = f.k;
+      b.querySelector('span').textContent = f.t;
+      b.querySelector('i').textContent = f.k === 'all' ? projects.length
+        : projects.filter((p) => p.skills.includes(f.k)).length;
+      b.addEventListener('click', () => apply(f.k));
+      bar.appendChild(b);
+    });
+    apply(offer.some((f) => f.k === st.filter) ? st.filter : 'all');
 
     const wrap = el('div', 'lx');
     wrap.append(rail, grid);
