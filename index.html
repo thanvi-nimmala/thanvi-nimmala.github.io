@@ -94,13 +94,26 @@ html.on-landing{background:#fff}
 .lx-grid{padding-bottom:90px}
 .lx-rail{position:sticky;top:70px;align-self:start}
 .lx-name{font:300 34px/1.05 'Crimson Pro',Georgia,serif;letter-spacing:-.34px}
-/* the name and the little watcher beside it */
-.lx-name-row{display:flex;align-items:center;gap:14px}
-.lx-eye{position:relative;flex:none;width:var(--s);height:var(--s);will-change:transform;
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,.08)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}
-.lx-eye svg{display:block;width:100%;height:100%}
-.lx-eye i{position:absolute;left:50%;top:50%;width:calc(var(--s)*.1);height:calc(var(--s)*.19);
-  border-radius:999px;background:#1a1815;will-change:transform}
+/* the name and the little flower beside it, which talks when clicked */
+.lx-name-row{display:flex;align-items:center;gap:12px}
+.lx-eye-wrap{position:relative;flex:none}
+.lx-eye{position:relative;display:block;width:var(--s);height:var(--s);padding:0;border:0;background:none;
+  cursor:pointer;will-change:transform;filter:drop-shadow(0 3px 6px rgba(92,18,67,.16))}
+.lx-eye svg{display:block;width:100%;height:100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.lx-eye:hover svg{transform:scale(1.06)}
+.lx-eye:active svg{transform:scale(.94)}
+.lx-eye:focus-visible{outline:2px solid #953c73;outline-offset:3px;border-radius:50%}
+.lx-eye i{position:absolute;left:50%;top:50%;width:calc(var(--s)*.065);height:calc(var(--s)*.12);
+  border-radius:999px;background:#1a1815;will-change:transform;pointer-events:none}
+.lx-say{position:absolute;z-index:5;top:calc(100% + 10px);left:50%;width:max-content;max-width:220px;
+  padding:9px 13px;border-radius:14px;background:#fff;color:#1a1815;
+  font:400 13px/1.4 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:-.2px;
+  box-shadow:0 0 0 1px rgba(92,18,67,.16),0 8px 22px -8px rgba(92,18,67,.35);
+  opacity:0;transform:translate(-50%,-4px) scale(.96);transform-origin:50% 0;pointer-events:none;
+  transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.5,1)}
+.lx-say::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;background:#fff;
+  transform:translateX(-50%) rotate(45deg);box-shadow:-1px -1px 0 0 rgba(92,18,67,.16)}
+.lx-say.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .lx-line{margin-top:22px;font-size:14px;line-height:1.35;color:var(--jc-grey)}
 .lx-bio{margin-top:12px;font-weight:300;font-size:13.5px;line-height:1.55;color:var(--jc-mid)}
 .lx-lbl{margin:40px 0 7px;font:400 11px/1.55 ui-monospace,'SF Mono','DM Mono',monospace;
@@ -995,7 +1008,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
   .op-brow{display:flex;flex-wrap:wrap;gap:10px}.op-brow .op-blab{flex-basis:100%}.op-bhead{display:none}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
-</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=98" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
+</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=99" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
 <script src="./flora.js?v=1" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">

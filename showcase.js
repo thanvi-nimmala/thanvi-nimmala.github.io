@@ -97,42 +97,62 @@
 
   // ---- the watcher -----------------------------------------------------------
   //
-  // A small hexagonal ball beside the name that looks at the pointer, after the
+  // A small flower beside the name that looks at the pointer, after the
   // eye tracker on bencho.dev, rewritten here as plain DOM because this file is
   // not React. The eyes are points on a sphere, not stickers sliding across a
-  // disc: looking left turns the ball, so each eye travels along the curve and
+  // disc: looking left turns the face, so each eye travels along the curve and
   // narrows as it turns away. One turn (yaw, pitch) is sprung toward the
   // pointer and both eyes are read off it, so they can never disagree. It
-  // relaxes to face you when the pointer leaves, and blinks now and then.
-  const EYE = { size: 50, follow: 0.06, damp: 0.78 };
+  // relaxes to face you when the pointer leaves, blinks now and then, and
+  // says something when clicked.
+  const EYE = { size: 58, follow: 0.06, damp: 0.78 };
   const eyeState = { yaw: 0, pitch: 0, vy: 0, vp: 0, ty: 0, tp: 0, blinkAt: 0, el: null, running: false };
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // What it says when clicked, in order, then round again. Short enough to
+  // read before it goes, and each one points somewhere useful.
+  const LINES = [
+    'Hi! I&rsquo;ve been watching your cursor.',
+    'Looking for something specific? Try the filters.',
+    'Thanvi designed and coded this whole site.',
+    'Her r&eacute;sum&eacute; is under R&eacute;sum&eacute;, with a PDF.',
+    'I&rsquo;m a flower, so I can&rsquo;t email. You can, though.',
+    'Okay, back to watching.'
+  ];
 
   function nameRow() {
     const row = el('div', 'lx-name-row');
     row.appendChild(el('div', 'lx-name', 'Thanvi Nimmala'));
-    const ball = el('div', 'lx-eye');
-    ball.setAttribute('aria-hidden', 'true');
+    const ball = el('button', 'lx-eye');
+    ball.type = 'button';
+    ball.setAttribute('aria-label', 'Say hi to the flower');
     ball.style.setProperty('--s', EYE.size + 'px');
-    // a hexagon with its corners rounded, point up
-    const pts = [0, 1, 2, 3, 4, 5].map((i) => {
-      const a = Math.PI / 3 * i - Math.PI / 2;
-      return [50 + 47 * Math.cos(a), 50 + 47 * Math.sin(a)];
-    });
-    const d = pts.map((p, i) => {
-      const n = pts[(i + 1) % 6], q = pts[(i + 5) % 6], r = 0.13;
-      const a = [p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r];
-      const b = [p[0] + (n[0] - p[0]) * r, p[1] + (n[1] - p[1]) * r];
-      return (i ? 'L' : 'M') + a.map((v) => v.toFixed(2)).join(' ') +
-        'Q' + p.map((v) => v.toFixed(2)).join(' ') + ' ' + b.map((v) => v.toFixed(2)).join(' ');
-    }).join('') + 'Z';
-    ball.innerHTML = '<svg viewBox="0 0 100 100"><defs><radialGradient id="lx-eye-g" cx="38%" cy="30%" r="75%">' +
-      '<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ecebe7"/></radialGradient></defs>' +
-      '<path d="' + d + '" fill="url(#lx-eye-g)" stroke="rgba(0,0,0,.1)" stroke-width="1"/></svg>' +
+    // six petals around a face, in the lilies' magenta
+    const petals = [0, 1, 2, 3, 4, 5].map((i) =>
+      '<ellipse cx="50" cy="24" rx="15" ry="23" transform="rotate(' + (i * 60) + ' 50 50)"/>').join('');
+    ball.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs>' +
+      '<radialGradient id="lx-fl-p" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#953c73"/><stop offset="1" stop-color="#e9bfd6"/></radialGradient>' +
+      '<radialGradient id="lx-fl-c" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e4cf"/></radialGradient></defs>' +
+      '<g class="pe" fill="url(#lx-fl-p)">' + petals + '</g>' +
+      '<circle cx="50" cy="50" r="25" fill="url(#lx-fl-c)" stroke="rgba(92,18,67,.18)" stroke-width="1"/></svg>' +
       '<i></i><i></i>';
-    row.appendChild(ball);
+    const say = el('div', 'lx-say');
+    say.setAttribute('role', 'status');
+    say.setAttribute('aria-live', 'polite');
+    let n = 0, t = 0;
+    ball.addEventListener('click', () => {
+      say.innerHTML = LINES[n++ % LINES.length];
+      say.classList.add('on');
+      eyeState.blinkAt = performance.now();      // a blink as it starts talking
+      clearTimeout(t);
+      t = setTimeout(() => say.classList.remove('on'), 4200);
+    });
+    const wrap = el('div', 'lx-eye-wrap');
+    wrap.append(ball, say);
+    row.appendChild(wrap);
     eyeState.el = ball;
     eyeState.eyes = ball.querySelectorAll('i');
+    eyeState.petals = ball.querySelector('.pe');
     drawEyes(performance.now());
     if (!eyeState.running && !still) { eyeState.running = true; requestAnimationFrame(eyeTick); }
     return row;
@@ -141,7 +161,7 @@
   function drawEyes(now) {
     const b = eyeState.el;
     if (!b) return;
-    const R = EYE.size * 0.34;              // radius of the sphere the eyes sit on
+    const R = EYE.size * 0.17;              // radius of the sphere the eyes sit on
     const base = 0.32;                     // each eye's longitude when facing you
     const blink = now < eyeState.blinkAt + 140 ? 0.12 : 1;
     eyeState.eyes.forEach((e, i) => {
@@ -155,7 +175,9 @@
         sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
     });
     // the ball itself leans a little the way it looks
-    b.style.transform = 'translate(' + (eyeState.yaw * 3).toFixed(2) + 'px,' + (eyeState.pitch * 3).toFixed(2) + 'px)';
+    b.style.transform = 'translate(' + (eyeState.yaw * 2).toFixed(2) + 'px,' + (eyeState.pitch * 2).toFixed(2) + 'px)';
+    // the petals swing a few degrees the way it looks, as a flower would turn
+    if (eyeState.petals) eyeState.petals.setAttribute('transform', 'rotate(' + (eyeState.yaw * 14).toFixed(2) + ' 50 50)');
   }
 
   function eyeTick(now) {
