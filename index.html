@@ -659,24 +659,45 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 .rz-sk dt{font:500 11px/1.75 'DM Mono',ui-monospace,monospace;color:rgba(0,0,0,.4);
   letter-spacing:.04em;text-transform:uppercase}
 .rz-sk dd{margin:0;font:300 15px/1.55 'IBM Plex Sans',sans-serif;color:rgba(0,0,0,.62)}
-/* About holds the viewport: the lilies are in the bottom corners from the
-   moment the page opens rather than at the end of a long scroll, and the
-   column between them is the only thing that moves. Below the width or
-   height where the lilies are hidden it goes back to scrolling as a page. */
-@media (min-width:1101px) and (min-height:621px){
-  .jc-about{display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden;padding-bottom:0}
-  .jc-about .jc-top{flex:none}
-  .jc-about .ab{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:34px 0 42px;
-    scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(transparent 0,#000 22px,#000 calc(100% - 40px),transparent 100%);
-    mask-image:linear-gradient(transparent 0,#000 22px,#000 calc(100% - 40px),transparent 100%)}
-  .jc-about .ab::-webkit-scrollbar{display:none}
-  /* bio and process side by side, which is usually the whole page at once */
-  .jc-about .ab{max-width:800px}
-  .jc-about .ab-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 58px;align-items:start}
-  .jc-about .ab-sec{margin-top:0;padding-top:0;border-top:0}
-  .jc-about .ab-photo{width:178px;margin:0 auto 26px}
-  .jc-about .ab-links{margin-top:30px}
+/* About, two rows: the bio beside a stack of photographs that deals itself
+   (about-stack.js, after bencho.dev's card swap), then how I work laid out
+   left to right along one line, a dot per step. */
+.jc-about .ab{max-width:1080px;padding:64px 0 120px}
+.ab-top{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:center}
+.ab-top .ab-links{margin-top:36px}
+.ab-stack{position:relative;justify-self:center;width:400px;height:480px;perspective:1100px;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.ab-card{position:absolute;left:0;bottom:0;width:282px;aspect-ratio:3/4;margin:0;border-radius:18px;
+  overflow:hidden;background:#e9e6e1;border:3px solid #1a1815;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transform-origin:50% 100%;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;will-change:transform}
+.ab-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ab-card figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;
+  background:rgba(26,24,21,.88);color:#fff;font:500 13px/1 'IBM Plex Sans',system-ui,sans-serif;
+  letter-spacing:-.1px;opacity:0;transition:opacity .35s}
+.ab-card.is-front{cursor:grab}
+.ab-card.is-front figcaption{opacity:1}
+.ab-card.is-front:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ab-card.is-drag{transition:none;cursor:grabbing}
+.ab-stack-hint{position:absolute;left:0;bottom:-30px;font:500 11px/1.55 'DM Mono',ui-monospace,monospace;color:rgba(0,0,0,.35)}
+.ab-how{margin-top:96px}
+.ab-steps{position:relative;list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.ab-steps::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:rgba(0,0,0,.16)}
+.ab-step{position:relative;padding-top:38px}
+.ab-dot{position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:#1a1815}
+.ab-step .jc-k{display:block;margin-bottom:6px}
+.ab-how .ab-note{margin-top:40px}
+@media (max-width:960px){
+  .ab-top{grid-template-columns:minmax(0,1fr);gap:64px}
+  .ab-top .ab-bio{max-width:560px}
+  .ab-steps{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;
+    scrollbar-width:thin}
+  .ab-steps::before{right:auto;width:calc(5 * 258px + 4 * 28px)}
+  .ab-step{flex:0 0 258px;scroll-snap-align:start}
+}
+@media (max-width:520px){
+  .ab-stack{width:300px;height:380px}
+  .ab-card{width:216px;border-radius:14px}
 }
 @media (max-width:860px){
   .jc-cols{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}
@@ -1009,7 +1030,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
 </style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=100" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
-<script src="./flora.js?v=1" defer></script></helmet>
+<script src="./flora.js?v=1" defer></script><script src="./about-stack.js?v=2" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">
 
@@ -1027,7 +1048,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 </sc-if>
 
 <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
-<div class="jc jc-about"><div class="jc-top"><a href="#top" onClick="{{ goHome }}">&#8592; All work</a><span>{{ clock }}</span></div><div class="ab"><div class="ab-cols"><div class="ab-bio"><div class="ab-lbl">About Thanvi Nimmala</div><p class="ab-p">I&rsquo;m a product designer based in the NYC metropolitan area. I like making design feel fun and useful, and I build the thing rather than a picture of it.</p><p class="ab-p">I graduated in 2026 with a B.A. in Information Technology &amp; Informatics, and a minor in Digital Communication, Information &amp; Media.</p><p class="ab-p">Since then I have been Product Design Lead on New Craft Society at CoCreate, where I took a capture tool from nothing to a public beta. I work end to end: research, flows, interface, design systems. I prototype in React and SwiftUI, so a decision can be tried instead of argued about.</p><p class="ab-p">I&rsquo;m currently looking for full-time design work.</p><p class="ab-p">Outside of design I am usually painting, reading, or chasing a good playlist.</p><div class="ab-links"><a href="mailto:thanvi.nimmala@gmail.com">Email &#8599;</a><a href="https://www.linkedin.com/in/thanvi-nimmala/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="#resume" onClick="{{ goResume }}">R&eacute;sum&eacute; &#8594;</a></div></div><div class="ab-sec"><div class="ab-lbl">How I work</div><div class="jc-list"><div class="jc-row"><div class="jc-k">01</div><div><div class="jc-t">Ask before assuming</div><div class="jc-d">Talk to the people who will use it before drawing anything. The most useful thing you hear is usually the objection, not the compliment.</div></div></div><div class="jc-row"><div class="jc-k">02</div><div><div class="jc-t">Turn what you heard into a bar</div><div class="jc-d">Findings become principles a design can be scored against, so the next decision is argued from the research rather than from taste.</div></div></div><div class="jc-row"><div class="jc-k">03</div><div><div class="jc-t">Let AI draft, not decide</div><div class="jc-d">Generate first passes in Claude Design or straight in code, then reject most of them. The speed is only worth having if it buys more versions to judge, not fewer judgments to make.</div></div></div><div class="jc-row"><div class="jc-k">04</div><div><div class="jc-t">Build it rather than draw it</div><div class="jc-d">Prototype in code. A version can be tried as software in days, and judged as the thing itself instead of as a picture of it.</div></div></div><div class="jc-row"><div class="jc-k">05</div><div><div class="jc-t">Cut what has not earned its place</div><div class="jc-d">Plot the work against user value and build cost. Whatever costs the most and proves the least comes out, however far along it is.</div></div></div></div><div class="ab-note">The <a href="#top" onClick="{{ goHome }}">case studies</a> show all five happening.</div></div></div></div><div class="ab-flora"></div><div class="ab-flora-l"></div></div>
+<div class="jc jc-about"><div class="jc-top"><a href="#top" onClick="{{ goHome }}">&#8592; All work</a><span>{{ clock }}</span></div><div class="ab"><div class="ab-top"><div class="ab-bio"><div class="ab-lbl">About Thanvi Nimmala</div><p class="ab-p">I&rsquo;m a product designer based in the NYC metropolitan area. I like making design feel fun and useful, and I build the thing rather than a picture of it.</p><p class="ab-p">I graduated in 2026 with a B.A. in Information Technology &amp; Informatics, and a minor in Digital Communication, Information &amp; Media.</p><p class="ab-p">Since then I have been Product Design Lead on New Craft Society at CoCreate, where I took a capture tool from nothing to a public beta. I work end to end: research, flows, interface, design systems. I prototype in React and SwiftUI, so a decision can be tried instead of argued about.</p><p class="ab-p">I&rsquo;m currently looking for full-time design work.</p><p class="ab-p">Outside of design I am usually painting, reading, or chasing a good playlist.</p><div class="ab-links"><a href="mailto:thanvi.nimmala@gmail.com">Email &#8599;</a><a href="https://www.linkedin.com/in/thanvi-nimmala/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="#resume" onClick="{{ goResume }}">R&eacute;sum&eacute; &#8594;</a></div></div><div class="ab-stack" role="group" aria-roledescription="photo stack" aria-label="Photos of me and things I like"></div></div><section class="ab-how"><div class="ab-lbl">How I work</div><ol class="ab-steps"><li class="ab-step"><span class="ab-dot" aria-hidden="true"></span><span class="jc-k">01</span><div class="jc-t">Ask before assuming</div><div class="jc-d">Talk to the people who will use it before drawing anything. The most useful thing you hear is usually the objection, not the compliment.</div></li><li class="ab-step"><span class="ab-dot" aria-hidden="true"></span><span class="jc-k">02</span><div class="jc-t">Turn what you heard into a bar</div><div class="jc-d">Findings become principles a design can be scored against, so the next decision is argued from the research rather than from taste.</div></li><li class="ab-step"><span class="ab-dot" aria-hidden="true"></span><span class="jc-k">03</span><div class="jc-t">Let AI draft, not decide</div><div class="jc-d">Generate first passes in Claude Design or straight in code, then reject most of them. The speed is only worth having if it buys more versions to judge, not fewer judgments to make.</div></li><li class="ab-step"><span class="ab-dot" aria-hidden="true"></span><span class="jc-k">04</span><div class="jc-t">Build it rather than draw it</div><div class="jc-d">Prototype in code. A version can be tried as software in days, and judged as the thing itself instead of as a picture of it.</div></li><li class="ab-step"><span class="ab-dot" aria-hidden="true"></span><span class="jc-k">05</span><div class="jc-t">Cut what has not earned its place</div><div class="jc-d">Plot the work against user value and build cost. Whatever costs the most and proves the least comes out, however far along it is.</div></li></ol><div class="ab-note">The <a href="#top" onClick="{{ goHome }}">case studies</a> show all five happening.</div></section></div></div>
 </sc-if>
 
 <sc-if value="{{ isResume }}" hint-placeholder-val="{{ false }}">
