@@ -11,14 +11,14 @@
   window.__abStackInit = true;
 
   const PHOTOS = [
-    ['01-hi',          'Hi, it’s me',      'Thanvi smiling, close up, in front of an ivy wall', '#f0b7a4'],
-    ['02-still-life',  'Still life',       'A small framed painting of yellow flowers in a vase, on a gallery wall', '#f4d77e'],
-    ['03-stacks',      'In the stacks',    'Thanvi reaching for a book between tall library shelves', '#ec9f97'],
-    ['04-spring',      'Spring',           'A tree covered in pale pink blossoms', '#f3b9d2'],
-    ['05-gallery',     'Gallery wall',     'A misty blue painting in a gold frame, hung in a museum', '#a7c2e6'],
-    ['06-steps',       'On the steps',     'Thanvi sitting on stone steps under an arched wooden door', '#9fc6bd'],
-    ['07-vessel',      'The Vessel, NYC',  'Looking up through the copper stairways of the Vessel in New York', '#eab07f'],
-    ['08-me',          'Me again',         'Thanvi smiling, in a brown sweater', '#e2bf9c']
+    ['01-hi',          'Hi, it’s me',      'Thanvi smiling, close up, in front of an ivy wall'],
+    ['02-still-life',  'Still life',       'A small framed painting of yellow flowers in a vase, on a gallery wall'],
+    ['03-stacks',      'In the stacks',    'Thanvi reaching for a book between tall library shelves'],
+    ['04-spring',      'Spring',           'A tree covered in pale pink blossoms'],
+    ['05-gallery',     'Gallery wall',     'A misty blue painting in a gold frame, hung in a museum'],
+    ['06-steps',       'On the steps',     'Thanvi sitting on stone steps under an arched wooden door'],
+    ['07-vessel',      'The Vessel, NYC',  'Looking up through the copper stairways of the Vessel in New York'],
+    ['08-me',          'Me again',         'Thanvi smiling, in a brown sweater']
   ];
   const EVERY = 7000;                    // ms between swaps on its own
   const SHOWN = 4;                       // cards visible in the stack
@@ -35,17 +35,13 @@
 
   function build(root) {
     root.dataset.ready = '1';
-    const glow = document.createElement('div');
-    glow.className = 'ab-glow';
-    glow.setAttribute('aria-hidden', 'true');
-    root.appendChild(glow);
-    const cards = PHOTOS.map(([file, cap, alt, tint], k) => {
+    const cards = PHOTOS.map(([file, cap, alt], k) => {
       const el = document.createElement('figure');
       el.className = 'ab-card';
       el.innerHTML = `<img src="./about/stack/${file}.webp?v=1" alt="${alt}" width="900" height="1200" ${k > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"><figcaption>${cap}</figcaption>`;
       root.appendChild(el);
       const t = target(k);
-      return { el, alt, tint, x: t.x, y: t.y, z: t.z, r: t.r, vx: 0, vy: 0, vz: 0, vr: 0, held: false, liftUntil: 0 };
+      return { el, alt, x: t.x, y: t.y, z: t.z, r: t.r, vx: 0, vy: 0, vz: 0, vr: 0, held: false, liftUntil: 0 };
     });
     const hint = document.createElement('div');
     hint.className = 'ab-stack-hint';
@@ -70,7 +66,6 @@
         c.el.tabIndex = front ? 0 : -1;
         c.el.setAttribute('aria-hidden', front ? 'false' : 'true');
         if (front) {
-          glow.style.backgroundColor = c.tint;
           c.el.setAttribute('role', 'button');
           c.el.setAttribute('aria-label', c.alt + '. Press for the next photo.');
         } else {

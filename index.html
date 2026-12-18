@@ -699,15 +699,11 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
   .ab-stack{width:310px;height:360px}
   .ab-card{width:216px;border-radius:14px}
 }
-/* prettier pass: a headline in the name's serif, a colour glow behind the
-   stack that follows the front photo, and a timeline that draws itself in */
+/* a headline in the name's serif, and a timeline that draws itself in */
 .ab-hl{margin:10px 0 30px;font:300 40px/1.12 'Crimson Pro',Georgia,serif;letter-spacing:-.6px;
   color:#1a1815;text-wrap:balance}
 .ab-hl em{font-style:italic;color:var(--accent)}
 .ab-top .ab-p{font-size:15px;margin-bottom:20px;color:rgba(0,0,0,.62)}
-.ab-glow{position:absolute;left:-40px;top:20px;width:470px;height:450px;border-radius:50%;
-  background-color:#f0b7a4;filter:blur(48px);opacity:.85;z-index:0;pointer-events:none;
-  transition:background-color 1.1s ease}
 .ab-steps::before{background:rgba(0,0,0,.12);transform-origin:0 50%;transform:scaleX(0);
   transition:transform 1.4s cubic-bezier(.3,.7,.2,1)}
 .ab-steps.is-in::before{transform:scaleX(1)}
@@ -720,7 +716,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 .ab-steps.is-in .ab-step > :not(.ab-dot){opacity:1;transform:none}
 .ab-step .jc-t{min-height:2.8em;text-wrap:balance}
 @media (max-width:960px){.ab-step .jc-t{min-height:0}}
-@media (max-width:520px){.ab-hl{font-size:32px}.ab-glow{width:330px;height:340px;left:-20px}}
+@media (max-width:520px){.ab-hl{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.ab-steps::before,.ab-dot,.ab-step > :not(.ab-dot){transition:none}}
 @media (max-width:860px){
   .jc-cols{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}
@@ -1053,7 +1049,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
 </style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=100" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
-<script src="./flora.js?v=1" defer></script><script src="./about-stack.js?v=8" defer></script></helmet>
+<script src="./flora.js?v=1" defer></script><script src="./about-stack.js?v=9" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">
 
