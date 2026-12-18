@@ -1,6 +1,8 @@
-/* About: a stack of photographs that deals itself. The front card drops away
-   and goes to the back while the rest step forward, every few seconds, or
-   sooner if you press it, fling it, or use Enter / the arrow keys.
+/* About: a stack of photographs that deals itself. Press the front card, or
+   drag and let go, and it springs round to the back while the rest step
+   forward; every few seconds it does this on its own. Every card is a small
+   spring, so a click never waits for the last one to finish and a drag that
+   is let go keeps its speed. Enter and the arrow keys work too.
    Original vanilla code after the idea of bencho.dev's Card Swap block
    (https://bencho.dev/blocks/card-swap). The page is not React, so it is
    rebuilt here rather than pasted. */
@@ -18,25 +20,28 @@
     ['07-vessel',      'The Vessel, NYC',  'Looking up through the copper stairways of the Vessel in New York'],
     ['08-me',          'Me again',         'Thanvi smiling, in a brown sweater']
   ];
-  const EVERY = 7000;              // ms between swaps
-  const SHOWN = 4;                 // cards visible in the stack
-  const STEP = { x: 50, y: 24, z: 40 };
+  const EVERY = 7000;                    // ms between swaps on its own
+  const SHOWN = 4;                       // cards visible in the stack
+  const STEP = { x: 50, y: 24, z: 40 };  // each card behind: right, up, back
+  const SPRING = { k: 210, c: 21 };      // stiffness, damping: a little overshoot
+  const LIFT = 150;                      // ms a released card stays on top before ducking behind
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width:520px)');
 
-  function slot(i) {
-    if (i >= SHOWN) i = SHOWN - 1;
-    const s = matchMedia('(max-width:520px)').matches ? 0.6 : 1;
-    return `translate3d(${i * STEP.x * s}px,${-i * STEP.y * s}px,${-i * STEP.z}px) skewY(5deg)`;
+  function target(i) {
+    const n = Math.min(i, SHOWN - 1), s = small.matches ? 0.6 : 1;
+    return { x: n * STEP.x * s, y: -n * STEP.y * s, z: -n * STEP.z, r: 0 };
   }
 
   function build(root) {
     root.dataset.ready = '1';
     const cards = PHOTOS.map(([file, cap, alt], k) => {
-      const fig = document.createElement('figure');
-      fig.className = 'ab-card';
-      fig.innerHTML = `<img src="./about/stack/${file}.webp?v=1" alt="${alt}" width="900" height="1200" ${k > 2 ? 'loading="lazy"' : ''} decoding="async"><figcaption>${cap}</figcaption>`;
-      root.appendChild(fig);
-      return fig;
+      const el = document.createElement('figure');
+      el.className = 'ab-card';
+      el.innerHTML = `<img src="./about/stack/${file}.webp?v=1" alt="${alt}" width="900" height="1200" ${k > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"><figcaption>${cap}</figcaption>`;
+      root.appendChild(el);
+      const t = target(k);
+      return { el, alt, x: t.x, y: t.y, z: t.z, r: t.r, vx: 0, vy: 0, vz: 0, vr: 0, held: false, liftUntil: 0 };
     });
     const hint = document.createElement('div');
     hint.className = 'ab-stack-hint';
@@ -44,51 +49,74 @@
     root.appendChild(hint);
 
     let order = cards.slice();
-    let busy = false, timer = 0, hover = false;
+    let timer = 0, hover = false, raf = 0, last = 0;
 
-    function layout() {
+    function paint(c) {
+      c.el.style.transform = `translate3d(${c.x}px,${c.y}px,${c.z}px) rotate(${c.r}deg) skewY(5deg)`;
+    }
+
+    function restack(now) {
       order.forEach((c, i) => {
-        c.style.zIndex = String(order.length - i);
-        c.style.transform = slot(i);
-        c.style.opacity = i < SHOWN ? '1' : '0';
+        // a card on its way to the back stays above the others for a moment,
+        // so it is seen leaving rather than vanishing
+        c.el.style.zIndex = String(c.held || c.liftUntil > now ? 100 : order.length - i);
+        c.el.style.opacity = i < SHOWN ? '1' : '0';
         const front = i === 0;
-        c.classList.toggle('is-front', front);
-        c.tabIndex = front ? 0 : -1;
-        c.setAttribute('aria-hidden', front ? 'false' : 'true');
+        c.el.classList.toggle('is-front', front);
+        c.el.tabIndex = front ? 0 : -1;
+        c.el.setAttribute('aria-hidden', front ? 'false' : 'true');
         if (front) {
-          c.setAttribute('role', 'button');
-          c.setAttribute('aria-label', c.querySelector('img').alt + '. Press for the next photo.');
+          c.el.setAttribute('role', 'button');
+          c.el.setAttribute('aria-label', c.alt + '. Press for the next photo.');
         } else {
-          c.removeAttribute('role');
-          c.removeAttribute('aria-label');
+          c.el.removeAttribute('role');
+          c.el.removeAttribute('aria-label');
         }
       });
     }
 
-    function swap(dir) {
-      if (busy) return;
-      const front = order[0];
-      const hadFocus = document.activeElement === front;
-      order = order.slice(1).concat(front);
-      if (reduce.matches) { layout(); if (hadFocus) order[0].focus(); return; }
-      busy = true;
-      // drop the front card out of the stack, then send it round the back
-      front.style.transition = 'transform .38s cubic-bezier(.5,0,.75,0),opacity .3s .08s';
-      front.style.transform = `translate3d(${(dir || 0) * 40}px,55%,40px) rotate(${(dir || 0) * 6}deg) skewY(5deg)`;
-      front.style.opacity = '0';
-      setTimeout(() => {
-        front.style.zIndex = '0';
-        front.style.transition = '';
-        layout();
-        if (hadFocus) order[0].focus();
-        setTimeout(() => { busy = false; }, 420);
-      }, 380);
-      // the others step forward straight away
-      order.slice(0, -1).forEach((c, i) => {
-        c.style.zIndex = String(order.length - i);
-        c.style.transform = slot(i);
-        c.style.opacity = i < SHOWN ? '1' : '0';
+    function frame(now) {
+      const dt = Math.min(0.032, (now - (last || now)) / 1000) || 0.016;
+      last = now;
+      let moving = false;
+      order.forEach((c, i) => {
+        if (c.held) { moving = true; return; }
+        const t = target(i);
+        for (const a of ['x', 'y', 'z', 'r']) {
+          const v = 'v' + a;
+          const f = -SPRING.k * (c[a] - t[a]) - SPRING.c * c[v];
+          c[v] += f * dt;
+          c[a] += c[v] * dt;
+          if (Math.abs(c[a] - t[a]) > 0.15 || Math.abs(c[v]) > 0.15) moving = true;
+          else { c[a] = t[a]; c[v] = 0; }
+        }
+        paint(c);
       });
+      restack(now);
+      if (moving || order.some(c => c.liftUntil > now)) raf = requestAnimationFrame(frame);
+      else { raf = 0; last = 0; }
+    }
+    function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+    function settleNow() {
+      order.forEach((c, i) => { Object.assign(c, target(i), { vx: 0, vy: 0, vz: 0, vr: 0, liftUntil: 0 }); paint(c); });
+      restack(0);
+    }
+
+    // send the front card to the back; v is the speed it leaves with
+    function next(v) {
+      const c = order[0];
+      const hadFocus = document.activeElement === c.el;
+      order = order.slice(1).concat(c);
+      if (reduce.matches) { settleNow(); }
+      else {
+        c.held = false;
+        c.vx = v ? v.x : -260; c.vy = v ? v.y : 900; c.vr = v ? v.x / 30 : -18;
+        c.liftUntil = performance.now() + LIFT;
+        restack(performance.now());
+        kick();
+      }
+      if (hadFocus) order[0].el.focus({ preventScroll: true });
     }
 
     function schedule() {
@@ -96,47 +124,64 @@
       if (reduce.matches) return;
       timer = setTimeout(() => {
         if (!document.body.contains(root)) return;   // page left
-        if (!hover && !document.hidden && root.contains(document.activeElement) === false) swap(1);
+        if (!hover && !drag && !document.hidden && !root.contains(document.activeElement)) next();
         schedule();
       }, EVERY);
     }
 
-    // press or fling the front card
+    // press, or drag and let go. The card follows the pointer with a little
+    // give, and is let go with the speed it was moving at.
     let drag = null;
     root.addEventListener('pointerdown', e => {
+      if (e.button > 0 || !e.target.closest('.ab-card')) return;
       const c = order[0];
-      if (busy || !c.contains(e.target) || e.button > 0) return;
-      drag = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, id: e.pointerId };
-      c.setPointerCapture(e.pointerId);
-      c.classList.add('is-drag');
+      drag = { c, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: c.x, oy: c.y, moved: 0,
+               px: e.clientX, py: e.clientY, pt: performance.now(), vx: 0, vy: 0 };
+      c.held = true; c.vx = c.vy = c.vr = 0;
+      try { root.setPointerCapture(e.pointerId); } catch (_) {}
+      c.el.classList.add('is-drag');
+      restack(performance.now());
+      e.preventDefault();
     });
     root.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
-      drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
-      order[0].style.transform = `translate3d(${drag.dx}px,${drag.dy}px,20px) rotate(${drag.dx / 18}deg) skewY(5deg)`;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+      const now = performance.now(), dt = Math.max(1, now - drag.pt);
+      // smoothed pointer speed, px/s
+      drag.vx = drag.vx * 0.6 + ((e.clientX - drag.px) / dt * 1000) * 0.4;
+      drag.vy = drag.vy * 0.6 + ((e.clientY - drag.py) / dt * 1000) * 0.4;
+      drag.px = e.clientX; drag.py = e.clientY; drag.pt = now;
+      const give = d => d * 0.8;                          // a touch of resistance
+      const c = drag.c;
+      c.x = drag.ox + give(dx); c.y = drag.oy + give(dy); c.r = give(dx) / 16;
+      paint(c);
     });
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
-      const c = order[0], d = drag; drag = null;
-      c.classList.remove('is-drag');
-      const dist = Math.hypot(d.dx, d.dy), dt = performance.now() - d.t;
-      const fling = dist / Math.max(dt, 1) > 0.5;
-      if (dist < 6 || dist > 90 || fling) swap(Math.sign(d.dx) || 1);
-      else c.style.transform = slot(0);
+      const d = drag; drag = null;
+      d.c.held = false;
+      d.c.el.classList.remove('is-drag');
+      const speed = Math.hypot(d.vx, d.vy);
+      if (d.moved < 6) next();                               // a press
+      else if (d.moved > 70 || speed > 600) next({ x: d.vx * 0.8, y: d.vy * 0.8 });  // thrown
+      else { d.c.vx = d.vx * 0.5; d.c.vy = d.vy * 0.5; kick(); }                    // springs home
       schedule();
     };
     root.addEventListener('pointerup', end);
     root.addEventListener('pointercancel', end);
     root.addEventListener('keydown', e => {
-      if (e.target !== order[0]) return;
+      if (e.target !== order[0].el) return;
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault(); swap(1); schedule();
+        e.preventDefault(); next(); schedule();
       }
     });
     root.addEventListener('pointerenter', () => { hover = true; });
     root.addEventListener('pointerleave', () => { hover = false; });
+    small.addEventListener('change', kick);
 
-    layout();
+    order.forEach(paint);
+    restack(0);
     schedule();
   }
 
