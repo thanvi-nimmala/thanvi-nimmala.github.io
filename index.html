@@ -92,7 +92,7 @@ html.on-landing{background:#fff}
    and the stem stays running off the bottom of the screen. */
 .lx{display:grid;grid-template-columns:312px minmax(0,1fr);gap:32px;padding:70px 20px 0}
 .lx-grid{padding-bottom:90px}
-.lx-rail{position:sticky;top:70px;align-self:start}
+.lx-rail{position:sticky;top:70px;align-self:start;z-index:20}  /* above the grid, so the flower's speech bubble is never under a card */
 .lx-name{font:300 34px/1.05 'Crimson Pro',Georgia,serif;letter-spacing:-.34px}
 /* the name and the little flower beside it, which talks when clicked */
 .lx-name-row{display:flex;align-items:center;gap:12px}
@@ -1008,7 +1008,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
   .op-brow{display:flex;flex-wrap:wrap;gap:10px}.op-brow .op-blab{flex-basis:100%}.op-bhead{display:none}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
-</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=99" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
+</style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=100" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
 <script src="./flora.js?v=1" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">
