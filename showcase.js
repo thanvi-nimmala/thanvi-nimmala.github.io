@@ -24,7 +24,7 @@
     // Each card shows the thing itself rather than a cover: the ones that are
     // better in motion play, the one that is about a composed page holds still.
     { title: 'New Craft Society', blurb: 'a tool that makes design process visible. 100+ beta signups',
-      accent: '#456525', year: '2026', page: 'ncs', skills: ['ux','systems','research','code'], tags: ['Design tooling', '0\u21921'],
+      accent: '#456525', year: '2026', page: 'ncs', skills: ['ux','systems','research'], tags: ['Design tooling', '0\u21921'],
       media: { kind: 'video', ar: 1.5, src: './deck/card-ncs-home.mp4?v=2', poster: './deck/card-ncs-home-poster.webp?v=2' } },
     { title: 'Rebound', blurb: 'a travel app that saves the whole group trip when one flight is cancelled',
       // the app's own primary, sampled from the build: calm blue on warm paper
@@ -45,7 +45,7 @@
   ];
   const PLAY = [
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
-      accent: '#8a1f6a', year: '2025', page: 'net', skills: ['code'], tags: ['Curation', 'Net art'],
+      accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
                poster: './netart/card-netart-poster.webp?v=4' } }
   ];
@@ -58,8 +58,7 @@
     { k: 'brand', t: 'Brand identity' },
     { k: 'systems', t: 'Design systems' },
     { k: 'research', t: 'Research' },
-    { k: 'a11y', t: 'Accessibility' },
-    { k: 'code', t: 'Built in code' }
+    { k: 'a11y', t: 'Accessibility' }
   ];
   const ALL = WORK.concat(PLAY);
   const SHELF = { work: WORK, play: PLAY };
