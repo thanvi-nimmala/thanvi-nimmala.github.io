@@ -36,7 +36,7 @@
     { title: 'Optika', blurb: 'a prescription eyewear brand built from the mark up, with a style guide to hold it',
       // the brand's own oxblood, the primary in its style guide
       accent: '#6f0406', year: '2026', page: 'opt', tags: ['Brand identity', 'Design system'],
-      media: { kind: 'image', ar: 1.5, src: './optika/card-optika.webp?v=1' } },
+      media: { kind: 'image', ar: 1.5, src: './optika/card-optika.webp?v=2' } },
     { title: 'EcoBites', blurb: 'free food from nearby pantries, reserved on any device and driven over by a neighbour',
       accent: '#0d7049', year: '2024', page: 'eco', tags: ['Civic tech', 'Two-sided service'],
       // the two surfaces as they actually look: the shelf you browse on the web,
