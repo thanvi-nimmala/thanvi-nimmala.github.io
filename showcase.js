@@ -35,7 +35,9 @@
       media: { kind: 'image', ar: 1.5, src: './arts/card-arts.webp?v=1' } },
     { title: 'EcoBites', blurb: 'free food from nearby pantries, reserved on any device and driven over by a neighbour',
       accent: '#0d7049', year: '2024', page: 'eco', tags: ['Civic tech', 'Two-sided service'],
-      media: { kind: 'video', ar: 1.55, src: './eco/card-ecobites.mp4?v=3', poster: './eco/card-ecobites-poster.webp?v=3' } }
+      // the two surfaces as they actually look: the shelf you browse on the web,
+      // and the route a driver claims on their phone, one order apart
+      media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=1' } }
   ];
   const PLAY = [
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
