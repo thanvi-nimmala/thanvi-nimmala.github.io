@@ -665,11 +665,11 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 .jc-about .ab{max-width:1080px;padding:64px 0 120px}
 .ab-top{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:center}
 .ab-top .ab-links{margin-top:36px}
-.ab-stack{position:relative;justify-self:center;width:400px;height:480px;perspective:1100px;
+.ab-stack{position:relative;justify-self:center;width:440px;height:480px;perspective:1100px;
   touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.ab-card{position:absolute;left:0;bottom:0;width:282px;aspect-ratio:3/4;margin:0;border-radius:18px;
+.ab-card{position:absolute;left:0;bottom:26px;width:282px;aspect-ratio:3/4;margin:0;border-radius:18px;
   overflow:hidden;background:#e9e6e1;border:3px solid #1a1815;
-  box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transform-origin:50% 100%;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transform-origin:0 100%;
   transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;will-change:transform}
 .ab-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .ab-card figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;
@@ -679,7 +679,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 .ab-card.is-front figcaption{opacity:1}
 .ab-card.is-front:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .ab-card.is-drag{transition:none;cursor:grabbing}
-.ab-stack-hint{position:absolute;left:0;bottom:-30px;font:500 11px/1.55 'DM Mono',ui-monospace,monospace;color:rgba(0,0,0,.35)}
+.ab-stack-hint{position:absolute;left:0;bottom:-24px;font:500 11px/1.55 'DM Mono',ui-monospace,monospace;color:rgba(0,0,0,.35)}
 .ab-how{margin-top:96px}
 .ab-steps{position:relative;list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .ab-steps::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:rgba(0,0,0,.16)}
@@ -696,7 +696,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
   .ab-step{flex:0 0 258px;scroll-snap-align:start}
 }
 @media (max-width:520px){
-  .ab-stack{width:300px;height:380px}
+  .ab-stack{width:310px;height:360px}
   .ab-card{width:216px;border-radius:14px}
 }
 @media (max-width:860px){
@@ -1030,7 +1030,7 @@ body:has(.jc) .site-nav,body:has(.jc) .site-foot{display:none!important}
 }
 @media (max-width:560px){.op-row2,.op-row3,.op-swg,.op-mgrid{grid-template-columns:1fr}.op-min{flex-direction:column}}
 </style><script src="./image-slot.js?v=2"></script><script src="./bust.js?v=2"></script><script src="./bust-control.js?v=2"></script><script src="./showcase.js?v=100" defer></script><script src="./reveal.js?v=2" defer></script><script src="./intro.js?v=12" defer></script><script src="./pin.js?v=3" defer></script><script src="./diagrams.js?v=1" defer></script>
-<script src="./flora.js?v=1" defer></script><script src="./about-stack.js?v=2" defer></script></helmet>
+<script src="./flora.js?v=1" defer></script><script src="./about-stack.js?v=3" defer></script></helmet>
 
 <div style="min-height:100vh;background:var(--paper)">
 

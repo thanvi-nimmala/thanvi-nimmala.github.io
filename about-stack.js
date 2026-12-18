@@ -20,13 +20,13 @@
   ];
   const EVERY = 7000;              // ms between swaps
   const SHOWN = 4;                 // cards visible in the stack
-  const STEP = { x: 34, y: 30, z: 70 };
+  const STEP = { x: 50, y: 24, z: 40 };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   function slot(i) {
     if (i >= SHOWN) i = SHOWN - 1;
-    const s = matchMedia('(max-width:520px)').matches ? 0.75 : 1;
-    return `translate3d(${i * STEP.x * s}px,${-i * STEP.y * s}px,${-i * STEP.z}px) skewY(-4deg)`;
+    const s = matchMedia('(max-width:520px)').matches ? 0.6 : 1;
+    return `translate3d(${i * STEP.x * s}px,${-i * STEP.y * s}px,${-i * STEP.z}px) skewY(5deg)`;
   }
 
   function build(root) {
@@ -74,7 +74,7 @@
       busy = true;
       // drop the front card out of the stack, then send it round the back
       front.style.transition = 'transform .38s cubic-bezier(.5,0,.75,0),opacity .3s .08s';
-      front.style.transform = `translate3d(${(dir || 0) * 40}px,55%,40px) rotate(${(dir || 0) * 6}deg) skewY(-4deg)`;
+      front.style.transform = `translate3d(${(dir || 0) * 40}px,55%,40px) rotate(${(dir || 0) * 6}deg) skewY(5deg)`;
       front.style.opacity = '0';
       setTimeout(() => {
         front.style.zIndex = '0';
@@ -113,7 +113,7 @@
     root.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
       drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
-      order[0].style.transform = `translate3d(${drag.dx}px,${drag.dy}px,20px) rotate(${drag.dx / 18}deg) skewY(-4deg)`;
+      order[0].style.transform = `translate3d(${drag.dx}px,${drag.dy}px,20px) rotate(${drag.dx / 18}deg) skewY(5deg)`;
     });
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
