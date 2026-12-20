@@ -32,7 +32,7 @@
       media: { kind: 'image', ar: 1.5, src: './rebound/card.webp?v=1' } },
     { title: 'ArtsConnection', blurb: 'a redesign that gets NYC schools to the right arts program',
       accent: '#cc2f1c', year: '2026', page: 'arts', skills: ['ux','research','a11y'], tags: ['Nonprofit', 'Responsive web'],
-      media: { kind: 'image', ar: 1.5, src: './arts/card-arts.webp?v=2' } },
+      media: { kind: 'image', ar: 1.5, src: './arts/card-arts.webp?v=3' } },
     { title: 'Optika', blurb: 'a prescription eyewear brand built from the mark up, with a style guide to hold it',
       // the brand's own oxblood, the primary in its style guide
       accent: '#6f0406', year: '2026', page: 'opt', skills: ['brand','systems','a11y'], tags: ['Brand identity', 'Design system'],
