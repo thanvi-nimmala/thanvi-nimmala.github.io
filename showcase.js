@@ -47,7 +47,14 @@
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
       accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
-               poster: './netart/card-netart-poster.webp?v=4' } }
+               poster: './netart/card-netart-poster.webp?v=4' } },
+    { title: 'Greenhouse', blurb: 'a TEDxRutgers conference grown out of one orchid',
+      // Selva, the deep green she named in the project's own colour sheet
+      accent: '#014921', year: '2024', page: 'ghs', skills: ['brand'],
+      tags: ['Brand identity', 'Print'],
+      // the title plate as it ran: the mark on the left, the drawn wordmark on
+      // the right, letterboxed the way the slide itself is
+      media: { kind: 'image', ar: 1.5, src: './ghs/card-greenhouse.webp?v=1' } }
   ];
   // The filter above the grid, for someone scanning for one kind of work. Each
   // project lists its keys in `skills`, taken from the Role and Skills lines of
