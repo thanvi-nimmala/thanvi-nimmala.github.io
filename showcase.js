@@ -54,7 +54,12 @@
       tags: ['Brand identity', 'Print'],
       // the title plate as it ran: the mark on the left, the drawn wordmark on
       // the right, letterboxed the way the slide itself is
-      media: { kind: 'image', ar: 1.5, src: './ghs/card-greenhouse.webp?v=1' } }
+      media: { kind: 'image', ar: 1.5, src: './ghs/card-greenhouse.webp?v=1' } },
+    { title: 'Wayfinder', blurb: 'a TEDxRutgers conference you send a postcard from',
+      // the red of the speaker postmark, sampled from the announcement posts
+      accent: '#860a17', year: '2023', page: 'way', skills: ['brand'],
+      tags: ['Illustration', 'Print'],
+      media: { kind: 'image', ar: 1.5, src: './way/card-wayfinder.webp?v=1' } }
   ];
   // The filter above the grid, for someone scanning for one kind of work. Each
   // project lists its keys in `skills`, taken from the Role and Skills lines of
