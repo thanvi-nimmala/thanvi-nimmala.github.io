@@ -1,0 +1,9 @@
+Board images for the capture demo. Public domain (CC0), Art Institute of Chicago open access.
+vase.webp: Still Life with Flowers, Odilon Redon, https://www.artic.edu/artworks/110982
+shell.webp: The Shell, Rembrandt van Rijn, https://www.artic.edu/artworks/29253
+glass.webp: Clutha Vase, Christopher Dresser, https://www.artic.edu/artworks/63546
+mucha.webp: Panel Entitled "Femme à marguerite" (Woman with Daisy), Alphonse Marie Mucha, https://www.artic.edu/artworks/182672
+bouquet.webp: Bouquet of Flowers in an Earthenware Vase, Jan Brueghel, the elder, https://www.artic.edu/artworks/64029
+photogram.webp: Two Plant Specimens, William Henry Fox Talbot, https://www.artic.edu/artworks/38930
+poppies.webp: Flowers: Poppies and Daisies, Odilon Redon, https://www.artic.edu/artworks/94240
+fern.webp: Untitled, Unknown, https://www.artic.edu/artworks/73448
