@@ -59,7 +59,13 @@
       // the red of the speaker postmark, sampled from the announcement posts
       accent: '#860a17', year: '2023', page: 'way', skills: ['brand'],
       tags: ['Illustration', 'Print'],
-      media: { kind: 'image', ar: 1.5, src: './way/card-wayfinder.webp?v=1' } }
+      media: { kind: 'image', ar: 1.5, src: './way/card-wayfinder.webp?v=1' } },
+    { title: 'Mesh', blurb: 'a poster built from one blend and one mirror',
+      // the red-violet of the blend where it runs densest
+      accent: '#9c3f8c', year: '2022', page: 'mesh', skills: [],
+      tags: ['Typography', 'Poster'],
+      // the sheet whole on its own lilac, the way a poster sits on a wall
+      media: { kind: 'image', ar: 1.5, src: './mesh/card-mesh.webp?v=1' } }
   ];
   // The filter above the grid, for someone scanning for one kind of work. Each
   // project lists its keys in `skills`, taken from the Role and Skills lines of
