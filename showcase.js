@@ -18,7 +18,7 @@
   window.__showcaseInit = true;
 
   // Two shelves. Work is the hired-designer case: a brief, a team, a result.
-  // Play is the work that answers to nobody, made because it was interesting.
+  // Archive is the work that answers to nobody, made because it was interesting.
   // They share the rail and the grid; only the list changes.
   const WORK = [
     // Each card shows the thing itself rather than a cover: the ones that are
@@ -43,7 +43,7 @@
       // and the route a driver claims on their phone, one order apart
       media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=1' } }
   ];
-  const PLAY = [
+  const ARCHIVE = [
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
       accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
@@ -72,13 +72,13 @@
     { k: 'research', t: 'Research' },
     { k: 'a11y', t: 'Accessibility' }
   ];
-  const ALL = WORK.concat(PLAY);
-  const SHELF = { work: WORK, play: PLAY };
+  const ALL = WORK.concat(ARCHIVE);
+  const SHELF = { work: WORK, archive: ARCHIVE };
 
   const SECTIONS = [
     { t: 'Work', href: '#top', view: 'work' },
     { t: 'About', href: '#about' },
-    { t: 'Play', href: '#play', view: 'play' },
+    { t: 'Archive', href: '#archive', view: 'archive' },
     { t: 'R\u00e9sum\u00e9', href: '#resume' }
   ];
   const LINKS = [
@@ -86,7 +86,7 @@
     { t: 'LinkedIn', href: 'https://www.linkedin.com/in/thanvi-nimmala/', ext: true }
   ];
 
-  const st = { filter: 'all', hover: null, el: null, accent: null, scroll: { work: 0, play: 0 } };
+  const st = { filter: 'all', hover: null, el: null, accent: null, scroll: { work: 0, archive: 0 } };
   window.__stage = st;
 
   // The hash is the authority, not a DOM marker: hashchange fires before the
@@ -94,9 +94,11 @@
   // and the landing would sit over the next one until the next frame. These are
   // the same values the page component treats as home.
   const HOME = ['', '#', '#top', '#work'];
-  const PLAY_HASH = ['#play'];
+  // #play is the old name for this shelf; links sent before the rename still work
+  const ARCHIVE_HASH = ['#archive', '#play'];
   // which shelf a hash puts on the stage, or null for a view the runtime owns
-  const shelfOf = (h) => HOME.includes(h) ? 'work' : PLAY_HASH.includes(h) ? 'play' : null;
+  const shelfOf = (h) =>
+    HOME.includes(h) ? 'work' : ARCHIVE_HASH.includes(h) ? 'archive' : null;
 
   // ---- build ---------------------------------------------------------------
 
