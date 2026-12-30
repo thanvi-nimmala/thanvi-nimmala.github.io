@@ -41,7 +41,7 @@
       accent: '#0d7049', year: '2024', page: 'eco', skills: ['ux','research','a11y'], tags: ['Civic tech', 'Two-sided service'],
       // the two surfaces as they actually look: the shelf you browse on the web,
       // and the route a driver claims on their phone, one order apart
-      media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=1' } }
+      media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=2' } }
   ];
   const ARCHIVE = [
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
