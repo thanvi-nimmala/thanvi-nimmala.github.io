@@ -48,6 +48,11 @@
       accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
                poster: './netart/card-netart-poster.webp?v=4' } },
+    { title: 'Quilt', blurb: 'eighteen patches sewn out of CSS gradients',
+      // the oxblood every patch is cut from
+      accent: '#541010', year: '2025', page: 'quilt', skills: [],
+      tags: ['Net art', 'CSS'],
+      media: { kind: 'image', ar: 1.5, src: './quilt/card-quilt.webp?v=1' } },
     { title: 'Greenhouse', blurb: 'a TEDxRutgers conference grown out of one orchid',
       // Selva, the deep green she named in the project's own colour sheet
       accent: '#014921', year: '2024', page: 'ghs', skills: ['brand'],
