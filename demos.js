@@ -783,7 +783,8 @@
   // itself (see _backups/build_embeds.sh) and the cursor clicks its real buttons.
   const framed = (o) => ({
     label: o.label, hint: o.hint,
-    css: `.stage{background:${o.bg}}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:${o.bg}}`,
+    css: `.stage{background:${o.bg}}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:${o.bg}}${o.css || ''}`,
+    after: o.after,
     html: `<iframe loading="lazy" title="${o.label}"></iframe>`,
     make(h) {
       const f = $(h, 'iframe'); let mode = null, k = 1, up = false;
@@ -808,13 +809,14 @@
         },
         async to(e, ms = 750, fx = .5, fy = .5) { await t.show(e); const r = e.getBoundingClientRect(); await h.move((r.left + r.width * fx) * k, (r.top + r.height * fy) * k, ms); },
         async tap(sel, ms, fx, fy) { const e = typeof sel === 'string' ? await t.get(sel) : sel; await t.to(e, ms, fx, fy); await h.press(); (typeof sel === 'string' ? doc().querySelector(sel) || e : e).click(); return e; },
-        get k() { return k; },
+        get k() { return k; }, get up() { return up; },
       };
+      o.wire && o.wire(h, t);
       return {
         size(w) {
           const m = w < 600 ? 'phone' : 'web', s = o[m]; k = w / s.w;
           f.style.width = s.w + 'px'; f.style.height = s.h + 'px'; f.style.transform = `scale(${k})`; h.stage.style.height = Math.floor(s.h * k) + 'px';
-          if (m !== mode) { mode = m; up = false; f.src = s.src; }
+          if (m !== mode) { mode = m; up = false; f.src = s.src; o.mode && o.mode(h, m); }
         },
         reset() { if (up) o.reset(t); h.say(o.first); },
         script: () => o.script(h, t),
@@ -839,6 +841,67 @@
       h.say('Reserved. A route goes out to nearby drivers.'); await h.wait(2400);
       await t.tap(`[data-demo="${p}-track"]`); h.say('Tracking moves as the driver does.'); await h.wait(10800);
       h.say('Delivered.'); await h.wait(2600);
+    },
+  });
+
+  // From the front door, and the branch the shelf demo does not take: pickup.
+  KINDS.frontdoor = framed({
+    label: 'The EcoBites prototype, from the first page to a reserved box', hint: 'Your turn. This is the working prototype.', bg: '#faf3e6',
+    first: 'Amara needs food this week. There is no account wall.',
+    web: { src: A + 'eco-app/index.html?embed=start', w: 1280, h: 820 }, phone: { src: A + 'eco-app/index.html?embed=startphone', w: 402, h: 874 },
+    reset: (t) => t.win().__ebReset && t.win().__ebReset(),
+    async script(h, t) {
+      if (t.mode === 'phone') {
+        await t.get('[data-demo="p-login-guest"]'); await h.wait(1500);
+        await t.tap('[data-demo="p-login-guest"]', 900); h.say('No eligibility check, and no paperwork.'); await h.wait(1500);
+        await t.tap('[data-demo="p-cat-produce"]'); h.say('Browsing by what she can actually cook.'); await h.wait(1500);
+        await t.tap('[data-demo="p-listing-l1"]'); h.say('A produce box, 1.4 miles away.'); await h.wait(1700);
+        await t.tap('[data-demo="p-method-pickup"]'); h.say('Pickup this time. Both ways are free.'); await h.wait(1600);
+        await t.tap('[data-demo="p-reserve"]'); h.say('Reserved, for $0.00.'); await h.wait(2200); await t.tap('[data-demo="p-track"]');
+      } else {
+        await t.get('[data-demo="c-find"]'); await h.wait(1500);
+        await t.tap('[data-demo="c-find"]', 900); h.say('Three questions, then you\u2019re in.'); await h.wait(1500);
+        await t.tap('[data-demo="c-signup-attest"]'); h.say('One declaration, taken at its word.'); await h.wait(1300);
+        await t.tap('[data-demo="c-signup-submit"]'); h.say('No documents, and no waiting to be approved.'); await h.wait(1500);
+        await t.tap('[data-demo="c-cat-produce"]'); h.say('Browsing by what she can actually cook.'); await h.wait(1400);
+        await t.tap('[data-demo="c-listing-l1"]'); h.say('A produce box, 1.4 miles away.'); await h.wait(1600);
+        await t.tap('[data-demo="c-reserve"]'); h.say('Pickup, or a volunteer driver. Both free.'); await h.wait(1300);
+        await t.tap('[data-demo="c-method-pickup"]'); h.say('Pickup names the place and shows the map.'); await h.wait(1900);
+        await t.tap('[data-demo="c-place"]'); h.say('Reserved, for $0.00.'); await h.wait(2200); await t.tap('[data-demo="c-track"]');
+      }
+      h.say('No driver needed, so the timeline is shorter.'); await h.wait(3200);
+    },
+  });
+
+  // One order on both surfaces. Side by side when there is room, and on a small
+  // screen one phone that changes hands, with the same order in both.
+  const side = (h, t, s) => { t.up && t.win().__ebSide && t.win().__ebSide(s); $$(h, '.pk button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === s))); };
+  KINDS.handoff = framed({
+    label: 'EcoBites on both sides: Amara\u2019s website and Marcus\u2019s phone, sharing one order', hint: 'Your turn. Order on one side, deliver on the other.', bg: '#fff',
+    first: 'One order, two surfaces.',
+    web: { src: A + 'eco-app/index.html?embed=split', w: 1480, h: 950 }, phone: { src: A + 'eco-app/index.html?embed=pair', w: 402, h: 874 },
+    css: `.pk{display:flex;gap:6px;margin-top:12px;font:400 14px/1.3 'IBM Plex Sans',sans-serif}.pk[hidden]{display:none}.pk button{padding:9px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16);color:rgba(0,0,0,.72)}.pk button[aria-pressed=true]{background:#1a1815;color:#fff;box-shadow:none}`,
+    after: '<div class="pk" role="group" aria-label="Whose phone" hidden><button type="button" data-s="client" aria-pressed="true">Amara\u2019s phone</button><button type="button" data-s="driver" aria-pressed="false">Marcus\u2019s phone</button></div>',
+    wire: (h, t) => { t.side = (s) => side(h, t, s); $$(h, '.pk button').forEach((b) => b.addEventListener('click', () => { side(h, t, b.dataset.s); h.say(b.dataset.s === 'driver' ? 'The driver\u2019s side of the same order.' : 'Amara\u2019s side of the same order.'); })); },
+    mode: (h, m) => { const p = $(h, '.pk'); if (p) p.hidden = m !== 'phone'; },
+    reset(t) { t.win().__ebReset && t.win().__ebReset(); if (t.mode === 'phone') t.side('client'); },
+    async script(h, t) {
+      const one = t.mode === 'phone', d = (n) => `[data-demo="${n}"]`, turn = async (s) => { if (one) { side(h, t, s); await h.wait(900); } };
+      await t.get(d(one ? 'p-reserve' : 'c-reserve')); if (one) side(h, t, 'client'); await h.wait(1500);
+      if (one) { await t.tap(d('p-method-delivery'), 900); h.say('Amara asks for delivery.'); await h.wait(1000); await t.tap(d('p-reserve')); }
+      else {
+        await t.tap(d('c-reserve'), 900); h.say('Amara reserves on the website\u2026'); await h.wait(1200);
+        await t.tap(d('c-method-delivery')); h.say('\u2026and asks for delivery.'); await h.wait(1000); await t.tap(d('c-place'));
+      }
+      h.say('The order is placed.'); await h.wait(1500); await turn('driver');
+      await t.get(d('d-route-first')); h.say('The driver\u2019s phone already has the route.'); await h.wait(1700);
+      await t.tap(d('d-route-first')); h.say('Two stops, the distance and the cargo, before accepting.'); await h.wait(1900);
+      await t.tap(d('d-accept')); h.say('Accepted.'); await h.wait(1000); await turn('client');
+      await t.tap(d(one ? 'p-track' : 'c-track')); h.say('Amara\u2019s tracking page already knows.'); await h.wait(2000); await turn('driver');
+      await t.tap(d('d-check-0')); h.say('Cargo checked at the pantry.'); await h.wait(800);
+      await t.tap(d('d-confirm-pickup')); await h.wait(1300); await t.tap(d('d-start')); h.say('On the road.'); await h.wait(1600);
+      await t.tap(d('d-arrived')); h.say('At the door.'); await h.wait(1200); await t.tap(d('d-complete')); await h.wait(700); await turn('client');
+      h.say('Delivered, and Amara is told without asking.'); await h.wait(3400);
     },
   });
 
