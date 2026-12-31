@@ -791,7 +791,7 @@
       const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
       if (!this.v) {
         const r = this.attachShadow({ mode: 'open' });
-        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=2" poster="./films/${k}.webp?v=2" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=3" poster="./films/${k}.webp?v=2" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
         const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('button'); v.muted = true; this.auto = !REDUCED;
         const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
         const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
