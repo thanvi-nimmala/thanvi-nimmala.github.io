@@ -769,17 +769,29 @@
   // Each is cut from real footage by _backups/films/film.swift. The line under it
   // follows the picture, so the film needs no sound and no text burned in.
   const FILMS = {
-    ncs: { label: 'New Craft Society, the whole product in 26 seconds', w: 1648, h: 1030, lines: [
-      [0, 'Drag around anything on screen. It is saved before a window even opens.'], [4.4, 'Receipts file themselves into a small tray.'],
-      [8.3, 'Open it, and every capture sits with the process it belongs to.'], [12.2, 'The timeline writes down what changed between versions.'],
-      [16, 'The same captures, as a moodboard.'], [18.7, 'Or as a canvas to rearrange.'], [21.3, 'And the landing page that introduced it.']] },
+    ncs: { label: 'New Craft Society: three people ask about the process, and the product answers', lines: [
+      [0, 'Someone asks how you got here.'], [3.6, 'Every reference was saved in one drag, back when you found it.'], [10, 'Each capture sits with the project it belongs to.'],
+      [12.2, 'So the timeline already has the answer.'], [16.5, 'A client wants to see what else you looked at.'], [18, 'The same captures, as a moodboard.'],
+      [20.8, 'A teammate wants to sort the ideas.'], [22.3, 'The same captures, on a canvas.'], [25.3, 'Nothing rebuilt from memory.']] },
+    rebound: { label: 'Rebound: a cancelled flight, from the alert to the trip fixed', lines: [
+      [0, 'Day 1 in Lisbon. Everything is on track.'], [2.7, 'Then Hana\u2019s flight is cancelled.'], [5.7, 'What it breaks, most urgent first.'], [9.1, 'New flights, ranked by how much of the trip they save.'],
+      [14.5, 'The messages are already drafted. Nothing sends until you approve.'], [19.6, 'Three plans sorted, and everyone knows.']] },
+    ecobites: { label: 'EcoBites: one free order, followed on the website and on the driver\u2019s phone', lines: [
+      [0, 'One website for finding food, one app for the people who bring it.'], [2.6, 'Amara reserves a box of produce, for free.'], [4.6, 'She picks delivery, and places the order.'], [7.6, 'A driver nearby has the route right away.'],
+      [10.4, 'He sees the stops and the distance before he accepts.'], [13.3, 'Her tracking updates as he moves.'], [15.8, 'He checks the box at the pantry, then drives.'], [22.6, 'Delivered, on both screens.']] },
+    arts: { label: 'The ArtsConnection redesign: from the home page to a residency, on desktop and phone', lines: [
+      [0, 'A school leader lands on the home page.'], [2.7, 'One finder for all 18 programs.'], [7.1, 'One page with grades, length and cost up front.'], [10.4, 'What students learn, and how the ten weeks run.'], [14.4, 'And the same path on a phone.']] },
+    cyberfem: { label: 'The Cyberfem Networks exhibition: dialing in, following a thread and opening a work', lines: [
+      [0, 'Dial in.'], [4.2, 'Nine works, wired together.'], [6.1, 'Follow a thread, and the works that share it light up.'], [12.1, 'Open a work in its own window.'], [18.1, 'Or browse all nine as an index.']] },
+    optika: { label: 'Optika: the logo, the product grid and its edge cases', lines: [
+      [0, 'An O and a p that read as a lens.'], [3, 'The brand at work on a product grid.'], [6.5, 'Black and white until you hover.'], [10, 'Four frames across, broken once.'], [13.6, 'Designed for the empty, single and failed results too.'], [17.1, 'One mark, on any color.']] },
   };
   class PfFilm extends HTMLElement {
     connectedCallback() {
       const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
       if (!this.v) {
         const r = this.attachShadow({ mode: 'open' });
-        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:${f.w}/${f.h};cursor:pointer}</style><video src="./films/${k}.mp4?v=1" poster="./films/${k}.webp?v=1" width="${f.w}" height="${f.h}" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=2" poster="./films/${k}.webp?v=2" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
         const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('button'); v.muted = true; this.auto = !REDUCED;
         const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
         const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
