@@ -767,9 +767,9 @@
 
   // ---- Product films: the whole product first, before any of the process ----
   // Each is made in _backups/films/studio (see its README). The line under it
-  // follows the picture, so the film needs no sound and no text burned in.
+  // follows the picture, so the film reads without sound and needs no text burned in.
   const FILMS = {
-    ncs: { label: 'New Craft Society: work scattered across a desktop is captured into one process, shared with the team, and published as a project page', lines: [
+    ncs: { label: 'New Craft Society: work scattered across a desktop is captured into one process, shared with the team, and published as a project page', sound: true, lines: [
       [0, 'One landing page, spread across every app you own.'], [4.6, 'Then someone asks how you got here.'], [9.2, 'Press the hotkey, drag, and it\u2019s captured.'], [14.3, 'Now it\u2019s all in one place, in order.'],
       [19.2, 'The same pieces as a moodboard, or a canvas.'], [22.7, 'The team works in it together.'], [27.2, 'Share it as a design process.'], [29.3, 'Now one link answers the question.'], [36, 'And it has its own project page on the website.']] },
     rebound: { label: 'Rebound: a cancelled flight, from the alert to the trip fixed', lines: [
@@ -790,11 +790,13 @@
       const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
       if (!this.v) {
         const r = this.attachShadow({ mode: 'open' });
-        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=4" poster="./films/${k}.webp?v=3" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
-        const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('button'); v.muted = true; this.auto = !REDUCED;
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}.bt{display:flex;gap:16px;flex:none}</style><video src="./films/${k}.mp4?v=5" poster="./films/${k}.webp?v=3" width="1648" height="1030" loop muted playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><div class="bt">${f.sound ? '<button type="button" class="snd">Turn on sound</button>' : ''}<button type="button" class="pp">Pause</button></div></div>`;
+        const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('.pp'), snd = r.querySelector('.snd'); v.muted = true; this.auto = !REDUCED;
         const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
         const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
         b.addEventListener('click', flip); v.addEventListener('click', flip); v.addEventListener('play', paint); v.addEventListener('pause', paint); paint();
+        // browsers only start a film on its own if it is silent, so the sound waits for a click
+        if (snd) snd.addEventListener('click', () => { v.muted = !v.muted; snd.textContent = v.muted ? 'Turn on sound' : 'Mute'; if (!v.muted && v.paused) { this.auto = true; v.play().catch(() => {}); } });
         v.addEventListener('timeupdate', () => { let t = f.lines[0][1]; for (const l of f.lines) if (v.currentTime >= l[0]) t = l[1]; if (line.textContent !== t) line.textContent = t; });
       }
       this.io = new IntersectionObserver((es) => { es[es.length - 1].isIntersecting ? this.auto && this.v.play().catch(() => {}) : this.v.pause(); }, { threshold: .15 });
