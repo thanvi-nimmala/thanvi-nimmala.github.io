@@ -764,4 +764,34 @@
   }
 
   customElements.define('pf-demo', PfDemo);
+
+  // ---- Product films: the whole product first, before any of the process ----
+  // Each is cut from real footage by _backups/films/film.swift. The line under it
+  // follows the picture, so the film needs no sound and no text burned in.
+  const FILMS = {
+    ncs: { label: 'New Craft Society, the whole product in 26 seconds', w: 1648, h: 1030, lines: [
+      [0, 'Drag around anything on screen. It is saved before a window even opens.'], [4.4, 'Receipts file themselves into a small tray.'],
+      [8.3, 'Open it, and every capture sits with the process it belongs to.'], [12.2, 'The timeline writes down what changed between versions.'],
+      [16, 'The same captures, as a moodboard.'], [18.7, 'Or as a canvas to rearrange.'], [21.3, 'And the landing page that introduced it.']] },
+  };
+  class PfFilm extends HTMLElement {
+    connectedCallback() {
+      const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
+      if (!this.v) {
+        const r = this.attachShadow({ mode: 'open' });
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:${f.w}/${f.h};cursor:pointer}</style><video src="./films/${k}.mp4?v=1" poster="./films/${k}.webp?v=1" width="${f.w}" height="${f.h}" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
+        const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('button'); v.muted = true; this.auto = !REDUCED;
+        const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
+        const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
+        b.addEventListener('click', flip); v.addEventListener('click', flip); v.addEventListener('play', paint); v.addEventListener('pause', paint); paint();
+        v.addEventListener('timeupdate', () => { let t = f.lines[0][1]; for (const l of f.lines) if (v.currentTime >= l[0]) t = l[1]; if (line.textContent !== t) line.textContent = t; });
+      }
+      this.io = new IntersectionObserver((es) => { es[es.length - 1].isIntersecting ? this.auto && this.v.play().catch(() => {}) : this.v.pause(); }, { threshold: .15 });
+      // the opening sequence (intro.js) covers the page on arrival: start once it has gone
+      const start = () => { if (!this.isConnected) return; document.querySelector('.intro') ? setTimeout(start, 120) : this.io.observe(this.v); };
+      setTimeout(start, 60);
+    }
+    disconnectedCallback() { this.io && this.io.disconnect(); this.v && this.v.pause(); }
+  }
+  customElements.define('pf-film', PfFilm);
 })();
