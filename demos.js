@@ -18,7 +18,7 @@
   const A = './demos/', V = '?v=2';
   const KINDS = {};
 
-  const FONTS = { trials: 'JetBrains+Mono:wght@400;500', finder: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900' };
+  const FONTS = { trials: 'JetBrains+Mono:wght@400;500', finder: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900', contrast: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900' };
   const loadFont = (kind) => {
     if (!FONTS[kind] || document.getElementById('pf-font-' + kind)) return;
     const l = document.createElement('link');
@@ -778,6 +778,65 @@
     };
   }
 
+  // ---- ArtsConnection: the red, before and after ----------------------------
+  // The hero is the final design; its button is live. The table is the one from
+  // the accessibility check, and every ratio is worked out here with the WCAG formula.
+  {
+    const RED = { old: '#E83925', now: '#CC2F1C' }, SET = [['Red', RED.old], ['Ink', '#0B3B44'], ['Cream', '#FBF4E9'], ['White', '#FFFFFF'], ['Body', '#2B2B2B'], ['Gray', '#5F6B6D']], ROWS = [5, 4, 3, 2, 1, 0];
+    const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), hx = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+    const lum = (x) => { const [r, g, b] = rgb(x).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); }, two = (n) => n.toFixed(2);
+    const pos = (n) => Math.max(0, Math.min(100, (n - 3) / 3 * 100));      // the scale runs from 3 to 6
+    KINDS.contrast = {
+      label: 'The ArtsConnection hero and color table, with the original red and the new one',
+      hint: 'Switch the red, or press any square to read its ratio.',
+      css: `
+        .stage{background:#fff;color:#0B3B44;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(11,59,68,.16);font:400 14px/1.4 'Atkinson Hyperlegible Next','Atkinson Hyperlegible','IBM Plex Sans',sans-serif}
+        .hero{position:relative;aspect-ratio:1960/1080;overflow:hidden;border-radius:12px 12px 0 0;background:#0B3B44 url(${A}arts/hero.webp?v=1) 0 0/100% 100%;container-type:inline-size}
+        .cta{position:absolute;left:5.1%;top:82.130%;width:31%;height:10.560%;border-radius:99px;background:var(--r);color:#fff;font-weight:800;font-size:1.590cqw;display:grid;place-items:center;white-space:nowrap}
+        .bar{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center;padding:18px 20px 16px}
+        .sw{display:flex;padding:4px;border-radius:99px;background:#FBF4E9;box-shadow:inset 0 0 0 1px rgba(11,59,68,.14)}.sw button{display:flex;align-items:center;gap:8px;padding:9px 15px 9px 11px;border-radius:99px;font-weight:700;white-space:nowrap;color:#2B2B2B}.sw i{width:16px;height:16px;border-radius:50%;flex:none}
+        .sw button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.500px #0B3B44}
+        .out{display:flex;align-items:center;gap:16px}.big{font:900 44px/1 'Big Shoulders Display',sans-serif;min-width:80px;font-variant-numeric:tabular-nums}.big small{font-size:.5em}.why{flex:1;min-width:0}.why b{display:block;font-size:14px}
+        .sc{position:relative;height:18px;margin-top:3px}.sc::before{content:'';position:absolute;left:0;right:0;top:7px;height:4px;border-radius:9px;background:linear-gradient(90deg,#d9dedc 50%,#1F7A80 50%)}.sc i{position:absolute;top:1px;left:var(--p);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--r);box-shadow:0 0 0 2px #fff,0 0 0 3px #0B3B44}
+        .tb{padding:2px 20px 18px}.rw{display:grid;grid-template-columns:128px repeat(6,1fr);align-items:center;border-top:1px solid #dfe5e4;padding:5px 0}.rw>*{justify-self:center}.rw>:first-child{justify-self:start}
+        .rw.hd{border:0;font-size:12.500px;font-weight:700;padding-bottom:6px}.nm{display:flex;align-items:center;gap:9px;font-size:13px}.nm i{width:18px;height:18px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(11,59,68,.22)}
+        .cl{width:44px;height:32px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:14px;position:relative;box-shadow:inset 0 0 0 1px rgba(11,59,68,.2);transition:transform .2s,box-shadow .2s}
+        .cl.no{background:linear-gradient(to top right,#eef0ef 48.500%,#fff 48.500% 51.500%,#eef0ef 51.500%)!important;color:transparent!important;box-shadow:none}.cl:hover,.cl.hv{transform:scale(1.1)}.cl.at{box-shadow:0 0 0 2px #fff,0 0 0 4px #0B3B44}.cl.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(.4)}}
+        .s .hero{aspect-ratio:1170/1280;background-image:url(${A}arts/hero-m.webp?v=1)}.s .cta{left:5.130%;top:81%;width:89.750%;height:12.200%;font-size:4.200cqw}
+        .s .bar{grid-template-columns:1fr;padding:14px 14px 12px;gap:14px}.s .sw button{flex:1;justify-content:center;padding:11px 8px}.s .tb{padding:0 12px 14px}.s .rw{grid-template-columns:62px repeat(6,1fr)}.s .rw.hd{font-size:11px}.s .nm{font-size:12px;gap:6px}.s .nm i{width:12px;height:12px}.s .cl{width:35px;height:35px}.off,.s .on{display:none}.s .off{display:inline}`,
+      html: `<div class="hero" role="img" aria-label="The home page hero: Teaching artists in every NYC classroom, with one red button."><span class="cta">Bring a program to your school</span></div>
+        <div class="bar"><div class="sw" role="group" aria-label="Button red"><button type="button" data-r="old"><i style="background:${RED.old}"></i>Original red</button><button type="button" data-r="now"><i style="background:${RED.now}"></i>New red</button></div>
+          <div class="out"><div class="big"></div><div class="why"><b></b><div class="sc" aria-hidden="true"><i></i></div></div></div></div>
+        <div class="tb"><div class="rw hd"><span>Text color</span>${SET.map((c, i) => `<span>${c[0]}</span>`).join('')}</div>${ROWS.map((r) => `<div class="rw"><span class="nm"><i data-b="${r}" style="background:${SET[r][1]}"></i><span class="on">On ${SET[r][0].toLowerCase()}</span><span class="off">${SET[r][0]}</span></span>${SET.map((c, i) => `<button type="button" class="cl" data-f="${i}" data-b="${r}">Aa</button>`).join('')}</div>`).join('')}</div>`,
+      make(h) {
+        const st = h.stage, q = (s) => $(h, s), cells = $$(h, '.cl'); let which = 'old', red = RED.old, go = 0;
+        const col = (i) => i ? SET[i][1] : red, R = (c) => ratio(col(+c.dataset.f), col(+c.dataset.b));
+        const paint = () => {
+          const n = ratio('#FFFFFF', red), ok = n >= 4.5; st.style.setProperty('--r', red); st.style.setProperty('--p', pos(n) + '%'); q('.big').innerHTML = two(n) + '<small> to 1</small>'; q('.why b').textContent = ok ? 'White on this red passes. It needs 4.5.' : 'White on this red fails. It needs 4.5.'; q('.nm i[data-b="0"]').style.background = red;
+          cells.forEach((c) => { const v = R(c), no = v < 4.5, was = c.classList.contains('no'); c.style.background = col(+c.dataset.b); c.style.color = col(+c.dataset.f); c.classList.toggle('no', no); if (was && !no && c.dataset.up) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } c.dataset.up = 1; });
+        };
+        const names = () => cells.forEach((c) => c.setAttribute('aria-label', `${SET[c.dataset.f][0]} text on ${SET[c.dataset.b][0]}: ${two(R(c))} to 1, ${R(c) < 4.5 ? 'fails' : 'passes'}`));
+        const set = (w, now) => {
+          which = w; $$(h, '.sw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === w))); cells.forEach((c) => c.classList.remove('at'));
+          const id = ++go, a = rgb(red), b = rgb(RED[w]), t0 = performance.now(), ms = now || REDUCED ? 0 : 480;
+          const step = (t) => { if (id !== go) return; const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1; red = k < 1 ? hx(a.map((v, i) => v + (b[i] - v) * k)) : RED[w]; paint(); if (k < 1) requestAnimationFrame(step); else names(); };
+          ms ? requestAnimationFrame(step) : step(0);
+        };
+        const read = (c) => { cells.forEach((x) => x.classList.toggle('at', x === c)); const f = SET[c.dataset.f][0], b = SET[c.dataset.b][0], v = R(c); h.say(f === b ? `${f} on itself. Nothing to read.` : `${f} text on ${b === 'Body' ? 'the body text color' : b.toLowerCase()}: ${two(v)} to 1. ${v < 4.5 ? 'Fails.' : 'Passes.'}`); };
+        const tell = (w) => h.say(w === 'now' ? 'A darker red. White passes, and three more pairs with it.' : 'The original red. White text on it falls just short.');
+        $$(h, '.sw button').forEach((b) => b.addEventListener('click', () => { set(b.dataset.r); tell(b.dataset.r); })); cells.forEach((c) => c.addEventListener('click', () => read(c)));
+        const cell = (f, b) => cells.find((c) => +c.dataset.f === f && +c.dataset.b === b);
+        const flick = async (w) => { await h.to(q(`[data-r=${w}]`), 750); await h.press(); set(w); tell(w); }, look = async (f, b) => { const c = cell(f, b); await h.to(c, 700); c.classList.add('hv'); await h.press(); c.classList.remove('hv'); read(c); await h.wait(2000); };
+        set('old', true);
+        return {
+          size(w) { st.classList.toggle('s', w < 600); }, reset() { set('old', true); tell('old'); }, release() { $$(h, '.hv').forEach((e) => e.classList.remove('hv')); },
+          async script() { await h.wait(2200); await look(3, 0); await flick('now'); await h.wait(2600); await look(3, 0); await look(0, 2); await flick('old'); await h.wait(1700); await flick('now'); await h.wait(3200); },
+        };
+      },
+    };
+  }
+
   // ---- Real products in a frame --------------------------------------------
   // EcoBites and Cyberfem Networks are not redrawn: the frame holds the thing
   // itself (see _backups/build_embeds.sh) and the cursor clicks its real buttons.
@@ -985,7 +1044,7 @@
         .m .sh b{font:900 30px/1 'Big Shoulders Display',sans-serif}.m .sh .clr{display:none}.m .sx{display:grid;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #1a3b44;place-items:center;font-size:20px}
         .m .ck{min-height:44px;font-size:16px}.m .bx{width:23px;height:23px}.m .gb{padding:12px 18px;font-size:15px}.m .nt{display:none}
         .m .sf{display:flex;align-items:center;gap:22px;position:sticky;bottom:0;background:#fff;margin:14px -20px 0;padding:12px 20px;border-top:1px solid #dfe3df}.sf .clr{text-decoration:underline;padding-left:14px}
-        .sf .go{flex:1;height:52px;border-radius:99px;background:#bb3e2c;color:#fff;font-weight:700;text-align:center}`,
+        .sf .go{flex:1;height:52px;border-radius:99px;background:#CC2F1C;color:#fff;font-weight:700;text-align:center}`,
       html: `<div class="pg"><div class="mb"><button type="button" class="fb"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M1.500 2h15M4 7h10M6.500 12h5"/></svg>Filters</button><span class="srt">Sort: Art form <i>&#9662;</i></span></div>
         <div class="side" role="group" aria-label="Filter programs"><div class="sh"><b>Filter programs</b><button type="button" class="clr">Clear all</button><button type="button" class="sx" aria-label="Close filters">&times;</button></div>
           <div class="lb">ART FORM</div>${Object.keys(ART).map((a) => tick('art', a, `<em>${R.filter((r) => r[0] === a).length}</em>`)).join('')}
@@ -1062,7 +1121,7 @@
     ecobites: { label: 'EcoBites: one free order, followed on the website and on the driver\u2019s phone', sound: true, lines: [
       [0, 'One website for finding food, one app for the people who bring it.'], [2.6, 'Amara reserves a box of produce, for free.'], [4.6, 'She picks delivery, and places the order.'], [7.6, 'A driver nearby has the route right away.'],
       [10.4, 'He sees the stops and the distance before he accepts.'], [13.3, 'Her tracking updates as he moves.'], [15.8, 'He checks the box at the pantry, then drives.'], [22.6, 'Delivered, on both screens.']] },
-    arts: { label: 'The ArtsConnection redesign: from the home page to a residency, on desktop and phone', sound: true, lines: [
+    arts: { v: 7, label: 'The ArtsConnection redesign: from the home page to a residency, on desktop and phone', sound: true, lines: [
       [0, 'A school leader lands on the home page.'], [2.7, 'One finder for all 18 programs.'], [7.1, 'One page with grades, length and cost up front.'], [10.4, 'What students learn, and how the ten weeks run.'], [14.4, 'And the same path on a phone.']] },
     cyberfem: { label: 'The Cyberfem Networks exhibition: dialing in, following a thread and opening a work', sound: true, lines: [
       [0, 'Dial in.'], [4.2, 'Nine works, wired together.'], [6.1, 'Follow a thread, and the works that share it light up.'], [12.1, 'Open a work in its own window.'], [18.1, 'Or browse all nine as an index.']] },
@@ -1074,7 +1133,7 @@
       const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
       if (!this.v) {
         const r = this.attachShadow({ mode: 'open' });
-        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}.bt{display:flex;gap:16px;flex:none}.foot .snd{min-width:92px;text-align:right}</style><video src="./films/${k}.mp4?v=6" poster="./films/${k}.webp?v=3" width="1648" height="1030" loop muted playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><div class="bt">${f.sound ? '<button type="button" class="snd">Turn on sound</button>' : ''}<button type="button" class="pp">Pause</button></div></div>`;
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}.bt{display:flex;gap:16px;flex:none}.foot .snd{min-width:92px;text-align:right}</style><video src="./films/${k}.mp4?v=${f.v || 6}" poster="./films/${k}.webp?v=${f.v || 3}" width="1648" height="1030" loop muted playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><div class="bt">${f.sound ? '<button type="button" class="snd">Turn on sound</button>' : ''}<button type="button" class="pp">Pause</button></div></div>`;
         const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('.pp'), snd = r.querySelector('.snd'); v.muted = true; this.auto = !REDUCED;
         const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
         const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
