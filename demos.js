@@ -18,7 +18,7 @@
   const A = './demos/', V = '?v=2';
   const KINDS = {};
 
-  const FONTS = { trials: 'JetBrains+Mono:wght@400;500', finder: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900', contrast: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900' };
+  const FONTS = { trials: 'JetBrains+Mono:wght@400;500', landing: 'JetBrains+Mono:wght@400;500', finder: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900', contrast: 'Atkinson+Hyperlegible+Next:wght@400;600;700;800&family=Big+Shoulders+Display:wght@800;900' };
   const loadFont = (kind) => {
     if (!FONTS[kind] || document.getElementById('pf-font-' + kind)) return;
     const l = document.createElement('link');
@@ -772,6 +772,137 @@
             await h.wait(1500); go('alert'); await h.wait(1500); await tap('risk'); await h.wait(2300); await tap('flights'); await h.wait(2300);
             await tap('late'); await h.wait(3000); await tap('tap'); await h.wait(2100); await tap('updates'); await h.wait(1900);
             await tap('+0'); await h.wait(500); await tap('+1', 500); await h.wait(1300); await tap('done'); await h.wait(3400);
+          },
+        };
+      },
+    };
+  }
+
+  // ---- New Craft Society: the landing page hero ------------------------------
+  // The hero as it shipped: drag a box anywhere, the capture lands in the tool,
+  // drag it back out onto the page. Captures are redrawn from whatever is under
+  // the box, the same way the real page does it, so nothing leaves this one.
+  {
+    const DOTS = '<span class="dots"><i></i><i></i><i></i></span>', bar = (w, c = '', t = 6) => `<i class="b" style="width:${w};height:${t}px;${c && 'background:' + c}"></i>`;
+    KINDS.landing = {
+      label: 'The New Craft Society landing page hero, with its working capture demo',
+      hint: 'Your turn. Drag a box anywhere, then drag the thumbnail back out.',
+      css: `
+        .stage{background:#fcfcfb;color:#1a1a18;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(26,26,24,.12);cursor:crosshair;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;padding-bottom:14px}
+        .m{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+        .nav{display:flex;align-items:center;gap:18px;padding:11px 18px;font-size:12px;color:#6d6d66}.nav b{margin-right:auto;font-size:13px;font-weight:600;color:#1a1a18}
+        .pl{display:inline-block;border-radius:99px;padding:9px 18px;font-size:13px;font-weight:500;line-height:1.3;border:1px solid rgba(26,26,24,.16);color:#1a1a18}.pl.k{background:#1a1a18;border-color:#1a1a18;color:#fff}.nav .pl{padding:6px 13px;font-size:12px}
+        .copy{text-align:center;padding:20px 20px 0}.eb{font-size:10px;letter-spacing:.14em;color:#86867f}
+        h3{font-weight:500;font-size:40px;line-height:1.06;letter-spacing:-.035em;color:#C3D1AB;margin:14px auto 14px;max-width:385px}
+        .copy p.d{font-size:14.500px;line-height:1.5;color:#6d6d66;max-width:400px;margin:0 auto 18px}.try{font-size:10.500px;font-weight:500;letter-spacing:.1em;color:#4d5a42;margin-top:16px}
+        .slot{height:84px}
+        .desk{position:relative;margin:0 auto;width:92%;height:348px;border-radius:10px;overflow:hidden;background:#dfe3d6 url(${A}ncs/ridge.webp?v=1) 50% 35%/cover;box-shadow:0 0 0 1px rgba(26,26,24,.08);touch-action:none}
+        .mb{position:absolute;inset:0 0 auto;height:28px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(238,242,238,.8);font-size:9.500px;color:#4d5a42;white-space:nowrap}.mb b{font-weight:600}.mb .on{margin-left:auto;padding:2px 8px;border-radius:5px;background:#2f3e26;color:#fff}
+        .win{position:absolute;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,26,24,.08),0 20px 50px rgba(26,26,24,.18)}
+        .tt{display:flex;align-items:center;gap:9px;padding:8px 11px;box-shadow:0 1px rgba(26,26,24,.06);font-size:9.500px;color:#86867f;white-space:nowrap}.tt em{font-style:normal;margin-left:auto;font-size:8.500px;padding:2px 7px;border-radius:99px;background:#f1f1ef;color:#4d5a42}
+        .dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#dcb4ab}.dots i+i{background:#e2d3a9}.dots i+i+i{background:#b7c9a5}
+        .b{display:block;border-radius:4px;background:#e6e4e0}
+        .fg{left:3%;top:46px;width:47%;bottom:26px}.fb{flex:1;display:flex;min-height:0}.rl{width:30px;flex:none;display:flex;flex-direction:column;align-items:center;gap:11px;padding-top:13px;box-shadow:1px 0 rgba(26,26,24,.06)}
+        .cv{flex:1;position:relative;background:#f4f4f1}.cv>span{position:absolute;font-size:9px;color:#6d8a64}.cd{position:absolute;width:62%;display:flex;flex-direction:column;gap:8px;padding:11px;background:#fff;border-radius:8px;box-shadow:0 0 0 1px rgba(26,26,24,.08)}.cd.sel{box-shadow:0 0 0 1.500px #6d8a64}.cd div{display:flex;gap:5px}.cd div .b:nth-child(2){margin-left:auto}
+        .ds{width:78px;flex:none;display:flex;flex-direction:column;gap:9px;padding:13px 10px;box-shadow:-1px 0 rgba(26,26,24,.06);font-size:8px;letter-spacing:.1em;color:#a0a098}
+        .cl{right:3%;top:50px;width:30%;background:#faf9f5}.cb{display:flex;flex-direction:column;gap:10px;padding:12px}.me{align-self:flex-end;max-width:90%;padding:7px 11px;border-radius:11px;background:#2f3e26;color:#fff;font-size:11px;line-height:1.45}.an{width:84%;display:flex;flex-direction:column;gap:6px;padding:10px 11px;border-radius:11px;background:#efefec}.an .b{background:#d3d3ce}
+        .co{right:15%;bottom:22px;width:30%}.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:11px}.gr i{aspect-ratio:1/.86;border-radius:6px}
+        .fig{text-align:center;font-size:9px;letter-spacing:.1em;color:#86867f;margin-top:12px;padding:0 12px}
+        .mq{position:absolute;display:none;z-index:60;pointer-events:none;border:1.500px dashed #2f3e26;border-radius:2px;background:rgba(47,62,38,.04);box-shadow:0 0 0 2000px rgba(26,26,24,.09)}.mq span{position:absolute;right:-1px;top:-23px;font-size:10px;line-height:1.4;padding:2px 6px;border-radius:4px;background:#fcfcfb;color:#2f3e26;border:1px solid rgba(47,62,38,.25);white-space:nowrap}
+        .tool{position:absolute;z-index:40;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);border-radius:15px;background:#f6f6f3;box-shadow:0 0 0 1px rgba(26,26,24,.12),0 10px 26px rgba(26,26,24,.16);cursor:grab;touch-action:none;transition:background .2s,border-radius .2s,box-shadow .2s}
+        .tool.op{background:#fff;border-radius:21px;padding:8px 8px 2px;box-shadow:0 0 0 1px rgba(26,26,24,.1),0 18px 44px rgba(26,26,24,.2)}
+        .plus{width:52px;height:52px;display:grid;place-items:center;font-size:25px;font-weight:300;line-height:1;color:#6d6d66;cursor:inherit;border-radius:15px}.op .plus{width:48px;height:36px}
+        .th{display:none;flex-direction:column;gap:7px;align-items:center}.op .th{display:flex}.no{width:48px;text-align:center;font-size:8.500px;line-height:1.45;color:#6d6d66;padding:3px 0}.more{font-size:10.500px;font-weight:500;color:#4d5a42}
+        .tn{width:48px;height:48px;border-radius:11px;background:#fff 50%/cover;box-shadow:0 0 0 1px rgba(26,26,24,.12),0 2px 6px rgba(26,26,24,.1);cursor:grab;touch-action:none;flex:none}.tn.in{animation:tin .45s cubic-bezier(.2,1.4,.4,1)}@keyframes tin{0%{transform:scale(.3);opacity:0}}
+        .pc{position:absolute;z-index:30;padding:4px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(26,26,24,.08),0 14px 34px rgba(26,26,24,.2);cursor:grab;touch-action:none}.pc.up{z-index:70;cursor:grabbing;box-shadow:0 0 0 1px rgba(26,26,24,.08),0 22px 48px rgba(26,26,24,.32)}.pc i{display:block;width:100%;height:100%;border-radius:7px;background:50%/cover}
+        .fly{position:absolute;z-index:65;border-radius:6px;pointer-events:none;background:50%/cover;box-shadow:0 10px 30px rgba(26,26,24,.25)}
+        .s .nav span:not(.pl){display:none}.s .copy{padding:12px 14px 0}.s h3{font-size:31px;margin:10px auto}.s .copy p.d{font-size:14px}.s .try{font-size:9.500px;letter-spacing:.06em;line-height:1.6}.s .desk{height:318px}
+        .s .mb span:not(.on){display:none}.s .fg{width:66%;bottom:44px}.s .ds,.s .cl{display:none}.s .co{right:3%;width:58%;bottom:16px}.s .co .tt{font-size:8.500px}.s .co em{display:none}.s .gr i{aspect-ratio:1/1}.s .fig{font-size:8.500px;letter-spacing:.04em}`,
+      html: `<div class="nav"><b>New Craft Society</b><span>Guide</span><span>Log out</span><span class="pl k" data-t="1">Open NCS</span></div>
+        <div class="copy"><div class="eb m">NCS CAPTURE — MACOS 13+</div><h3>Your creative process has a memory now.</h3><p class="d">New Craft Society captures the work between the finished pieces — as it happens, without you filing anything.</p><span class="pl k" data-t="1">Open NCS</span> <span class="pl" data-t="1">Test 0.2.23</span><div class="try m">TRY IT — DRAG A BOX ANYWHERE IN THIS SECTION, THEN DRAG &amp; DROP THUMBNAILS</div></div>
+        <div class="slot"></div>
+        <div class="desk"><div class="mb m"><b>Figma</b><span>File</span><span>Edit</span><span>Object</span><span>View</span><span class="on">NCS ON — ⌘⇧2</span><span>Wed 4:39 PM</span></div>
+          <div class="win fg"><div class="tt m">${DOTS}<span>nav-v3 — Figma</span><em>EDITING</em></div><div class="fb"><div class="rl">${bar('12px', '#2f3e26', 12)}${bar('12px', '', 12)}${bar('12px', '', 12)}${bar('12px', '', 12)}</div>
+            <div class="cv"><span class="m" style="left:8%;top:6%">nav / v3</span><div class="cd sel" style="left:8%;top:17%"><div>${bar('26px', '#2f3e26', 8)}${bar('17px')}${bar('17px')}${bar('17px', '#c3d1ab')}</div>${bar('70%', '', 9)}${bar('46%')}</div><span class="m" style="left:24%;top:54%;color:#86867f">nav / v2</span><div class="cd" style="left:24%;top:65%"><div>${bar('26px', '#86867f', 8)}${bar('17px')}${bar('17px')}</div>${bar('64%', '', 9)}</div></div>
+            <div class="ds m">DESIGN${bar('100%')}${bar('82%')}${bar('64%')}${bar('100%', '#f1f1ef', 18)}${bar('74%')}</div></div></div>
+          <div class="win cl"><div class="tt m">${DOTS}<span>Claude</span></div><div class="cb"><div class="me">make the nav feel lighter — fewer borders, more air</div><div class="an">${bar('94%')}${bar('72%')}${bar('84%')}</div></div></div>
+          <div class="win co"><div class="tt m">${DOTS}<span>Cosmos — Blue Studies</span><em style="background:#dfe5d3;color:#2f3e26">SAVED</em></div><div class="gr">${['#96a3a8', '#c3d1ab', '#2f3e26', '#dfe5d3', '#a89b8c', '#eceae6'].map((c) => `<i style="background:${c}"></i>`).join('')}</div></div></div>
+        <div class="fig m">FIG. 01 — FIGMA, CLAUDE, COSMOS: ANYTHING ON YOUR SCREEN IS CAPTURABLE</div>
+        <div class="tool" data-ui><div class="th"><div class="no m">NO CAPTURES YET</div></div><button type="button" class="plus" aria-label="Capture the next window. With a mouse or finger, drag a box instead.">+</button></div><div class="mq"><span class="m"></span></div>`,
+      make(h) {
+        const st = h.stage, q = (s) => $(h, s), tool = q('.tool'), th = q('.th'), mq = q('.mq'), lbl = q('.mq span'), desk = q('.desk'), sky = new Image(); sky.src = A + 'ncs/ridge.webp?v=1';
+        let caps = 0, small = false, spot = null, over = false, flash = false, held = false, turn = 0, drag = null;
+        const pt = (e) => { const b = st.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }, rel = (el) => { const a = el.getBoundingClientRect(), b = st.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height]; };
+        const seat = () => { const [x, y] = spot || [st.clientWidth / 2, q('.slot').offsetTop + 15]; tool.style.left = Math.max(38, Math.min(x, st.clientWidth - 38)) + 'px'; tool.style.top = Math.max(8, Math.min(y, st.clientHeight - tool.offsetHeight - 8)) + 'px'; };
+        const show = () => { tool.classList.toggle('op', over || flash || held); seat(); };
+        const box = (x0, y0, x1, y1) => { const x = Math.min(x0, x1), y = Math.min(y0, y1), w = Math.abs(x1 - x0), t = Math.abs(y1 - y0); mq.style.cssText = `display:block;left:${x}px;top:${y}px;width:${w}px;height:${t}px`; lbl.textContent = Math.round(w) + ' × ' + Math.round(t); return [x, y, w, t]; };
+        // Draw what is under the box: shapes as they are, words as bars.
+        const draw = ([X, Y, W, H]) => {
+          const d = Math.min(2, devicePixelRatio || 1), cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.scale(d, d); c.fillStyle = '#fcfcfb'; c.fillRect(0, 0, W, H);
+          const rr = (x, y, w, t, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, t, Math.max(0, Math.min(r, w / 2, t / 2))) : c.rect(x, y, w, t); c.fill(); };
+          for (const el of st.querySelectorAll('.nav,.nav *,.copy *,.desk,.desk *,.fig')) {
+            const [ex, ey, w, t] = rel(el), x = ex - X, y = ey - Y; if (w < 2 || t < 2 || x > W || y > H || x + w < 0 || y + t < 0) continue;
+            const s = getComputedStyle(el), r = parseFloat(s.borderTopLeftRadius) || 0, clip = el.closest('.win') || (el !== desk && el.closest('.desk')), solid = s.backgroundColor !== 'rgba(0, 0, 0, 0)';
+            c.save(); if (clip && clip !== el) { const [a, b, cw, ch] = rel(clip); c.beginPath(); c.rect(a - X, b - Y, cw, ch); c.clip(); }
+            if (el === desk && sky.naturalWidth) { const k = Math.max(w / sky.naturalWidth, t / sky.naturalHeight), iw = sky.naturalWidth * k, ih = sky.naturalHeight * k; c.beginPath(); c.rect(x, y, w, t); c.clip(); c.drawImage(sky, x + (w - iw) / 2, y + (t - ih) * .35, iw, ih); }
+            else if (solid) { if (el.classList.contains('win')) { c.shadowColor = 'rgba(26,26,24,.22)'; c.shadowBlur = 18 * d; c.shadowOffsetY = 6 * d; } c.fillStyle = s.backgroundColor; rr(x, y, w, t, s.borderTopLeftRadius.endsWith('%') ? 99 : r); c.shadowColor = 'transparent'; }
+            if (!el.children.length && el.textContent.trim()) {
+              const f = parseFloat(s.fontSize), pad = parseFloat(s.paddingLeft) || 0, g = document.createRange(); g.selectNodeContents(el); const b = st.getBoundingClientRect(), rows = []; for (const l of g.getClientRects()) rows.push([l.left - b.left - X, l.top - b.top - Y, l.width, l.height]);
+              c.fillStyle = s.color; c.globalAlpha = f > 24 ? .85 : .55; for (const [lx, ly, lw, lt] of rows) rr(lx, ly + (lt - f * .56) / 2, lw, f * .56, f * .28);
+            }
+            c.restore();
+          }
+          return cv.toDataURL('image/png');
+        };
+        const place = (src, w, t, x, y) => {
+          const p = document.createElement('div'), k = Math.min((small ? 104 : 148) / Math.max(w, t), 1), pw = Math.round(w * k) + 8, ph = Math.round(t * k) + 8; p.className = 'pc'; p.dataset.ui = ''; p.style.width = pw + 'px'; p.style.height = ph + 'px'; p.innerHTML = '<i></i>'; p.firstChild.style.backgroundImage = `url(${src})`; p.sz = [pw, ph]; st.append(p); put(p, x, y);
+          const all = $$(h, '.pc'); if (all.length > 10) all[0].remove(); return p;
+        };
+        const put = (p, x, y) => { const [w, t] = p.sz; p.style.left = Math.max(4, Math.min(x - w / 2, st.clientWidth - w - 4)) + 'px'; p.style.top = Math.max(4, Math.min(y - t / 2, st.clientHeight - t - 4)) + 'px'; };
+        const trim = () => { const t = $$(h, '.tn'), n = Math.max(0, t.length - (small ? 3 : 4)); t.forEach((e, i) => { e.style.display = i < n ? 'none' : ''; }); let m = q('.more'); if (n && !m) { m = document.createElement('div'); m.className = 'more m'; th.prepend(m); } if (m) n ? m.textContent = '+' + n : m.remove(); };
+        const snap = (r) => {
+          const src = draw(r), [x, y, w, t] = r, b = document.createElement('button'); caps++; b.type = 'button'; b.className = 'tn in'; b.setAttribute('aria-label', `Capture ${caps}. Press to put it on the page.`); b.style.backgroundImage = `url(${src})`; b.cap = [src, w, t];
+          const no = q('.no'); if (no) no.remove(); th.append(b); trim(); flash = true; show();
+          b.addEventListener('click', (e) => { if (e.detail === 0) { place(src, w, t, st.clientWidth * (.3 + .13 * (turn++ % 4)), desk.offsetTop + desk.clientHeight * .55); h.say('Placed on the page.'); } });
+          if (!REDUCED) { const f = document.createElement('div'), [tx, ty] = rel(b); f.className = 'fly'; f.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${t}px;background-image:url(${src})`; st.append(f); f.animate([{ transform: 'none', transformOrigin: '0 0', opacity: 1 }, { transform: `translate(${tx - x}px,${ty - y}px) scale(${48 / w},${48 / t})`, transformOrigin: '0 0', opacity: .5 }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.then(() => f.remove(), () => f.remove()); }
+          return b;
+        };
+        const tell = () => h.say(caps === 1 ? 'Captured. It is already in the tool. Now drag it out.' : 'Captured.');
+        const clear = () => { mq.style.display = 'none'; const g = q('.pc.up'); if (g) g.classList.remove('up'); drag = null; held = false; };
+        st.addEventListener('pointerdown', (e) => {
+          if (e.button || drag) return; const el = e.target, [x, y] = pt(e), tn = el.closest('.tn'), pc = el.closest('.pc'), t = el.closest('.tool');
+          if (tn) drag = { k: 'out', tn }; else if (pc) { const [a, b, w, i] = rel(pc); drag = { k: 'pc', p: pc, dx: a + w / 2 - x, dy: b + i / 2 - y }; pc.classList.add('up'); } else if (t) drag = { k: 'tool', dx: tool.offsetLeft - x, dy: tool.offsetTop - y };
+          else { if (e.pointerType === 'touch' && !el.closest('.desk')) return; if (el.closest('[data-t]')) return; drag = { k: 'box' }; }
+          drag.id = e.pointerId; drag.x = x; drag.y = y; if (drag.k !== 'tool' && drag.k !== 'out') e.preventDefault(); try { st.setPointerCapture(e.pointerId); } catch (_) { /* released already */ }
+        });
+        st.addEventListener('pointermove', (e) => {
+          if (!drag || e.pointerId !== drag.id) return; const [x, y] = pt(e), far = Math.hypot(x - drag.x, y - drag.y) > 5; if (!drag.on && !far) return; if (!drag.on) { drag.on = true; if (drag.k === 'box') { flash = false; show(); } if (drag.k === 'out') { held = true; drag.p = place(...drag.tn.cap, x, y); drag.p.classList.add('up'); drag.dx = drag.dy = 0; } }
+          if (drag.k === 'box') drag.r = box(drag.x, drag.y, Math.max(0, Math.min(x, st.clientWidth)), Math.max(0, Math.min(y, st.clientHeight))); else if (drag.k === 'tool') { spot = [x + drag.dx, y + drag.dy]; seat(); } else put(drag.p, x + drag.dx, y + drag.dy);
+        });
+        const end = (e) => {
+          if (!drag || e.pointerId !== drag.id) return; const d = drag; clear();
+          if (e.type === 'pointercancel') { if (d.k === 'out' && d.p) d.p.remove(); }
+          else if (d.k === 'box' && d.r) { if (d.r[2] > 28 && d.r[3] > 22) { snap(d.r); tell(); } else h.say('A little bigger. Drag a box around something.'); }
+          else if (d.k === 'out' && d.on) h.say('Dropped. Move it around, or capture something else.');
+          else if (d.k === 'tool' && !d.on && e.pointerType !== 'mouse') flash = !flash;
+          show();
+        };
+        st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+        tool.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = true; show(); } }); tool.addEventListener('pointerleave', () => { over = false; show(); });
+        tool.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { held = true; show(); } }); tool.addEventListener('focusout', () => { held = false; show(); });
+        const wins = () => $$(h, '.win').filter((w) => w.offsetWidth), pad = (el, a = 8, b = a) => { const [x, y, w, t] = rel(el); return [x - a, y - b, w + 2 * a, t + 2 * b]; };
+        q('.plus').addEventListener('click', (e) => { if (e.detail) return; const w = wins(); snap(pad(w[turn++ % w.length], 0)); tell(); });      // the keyboard's way in
+        const drawBox = async (r, ms = 900) => { const [x, y, w, t] = r; await h.move(x, y, 750); flash = false; show(); h.cur.classList.add('dn'); await h.tween(ms, (e) => box(x, y, x + Math.max(1, w * e), y + Math.max(1, t * e)) && h.move0(x + w * e, y + t * e)); h.cur.classList.remove('dn'); await h.wait(160); mq.style.display = 'none'; const b = snap(r); tell(); await h.wait(900); return b; };
+        const out = async (b, fx, fy) => { held = true; await h.to(b, 650); h.cur.classList.add('dn'); const [x0, y0] = h.at, p = place(...b.cap, x0, y0), x1 = st.clientWidth * fx, y1 = desk.offsetTop + desk.clientHeight * fy; p.classList.add('up'); await h.tween(850, (e) => { const x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e; put(p, x, y); h.move0(x, y); }); h.cur.classList.remove('dn'); p.classList.remove('up'); held = false; show(); h.say('Dropped back onto the page.'); await h.wait(1100); };
+        h.move0 = (x, y) => { h.at = [x, y]; h.cur.style.transform = `translate(${x - 3}px,${y - 2}px)`; };
+        seat();
+        return {
+          size(w) { small = w < 600; st.classList.toggle('s', small); spot = null; trim(); show(); $$(h, '.pc').forEach((p) => put(p, p.offsetLeft + p.sz[0] / 2, p.offsetTop + p.sz[1] / 2)); },
+          reset() { clear(); $$(h, '.pc,.tn,.fly,.more').forEach((e) => e.remove()); if (!q('.no')) th.insertAdjacentHTML('beforeend', '<div class="no m">NO CAPTURES YET</div>'); caps = turn = 0; spot = null; flash = over = false; show(); h.say('Drag a box anywhere on the page.'); },
+          release() { clear(); show(); },
+          async script() {
+            await h.wait(1300); let b = await drawBox(pad(q('.cd.sel'), 14, 22)); await out(b, small ? .3 : .42, small ? .74 : .72);
+            b = await drawBox(pad(q('.gr'), 2)); await h.wait(300); b = await drawBox(pad(q('h3'), 10)); await out(b, small ? .68 : .8, small ? .3 : .78); await h.wait(2200);
           },
         };
       },
