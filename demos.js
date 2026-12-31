@@ -766,13 +766,12 @@
   customElements.define('pf-demo', PfDemo);
 
   // ---- Product films: the whole product first, before any of the process ----
-  // Each is cut from real footage by _backups/films/film.swift. The line under it
+  // Each is made in _backups/films/studio (see its README). The line under it
   // follows the picture, so the film needs no sound and no text burned in.
   const FILMS = {
-    ncs: { label: 'New Craft Society: three people ask about the process, and the product answers', lines: [
-      [0, 'Someone asks how you got here.'], [3.6, 'Every reference was saved in one drag, back when you found it.'], [10, 'Each capture sits with the project it belongs to.'],
-      [12.2, 'So the timeline already has the answer.'], [16.5, 'A client wants to see what else you looked at.'], [18, 'The same captures, as a moodboard.'],
-      [20.8, 'A teammate wants to sort the ideas.'], [22.3, 'The same captures, on a canvas.'], [25.3, 'Nothing rebuilt from memory.']] },
+    ncs: { label: 'New Craft Society: work scattered across a desktop is captured into one process, shared with the team, and published as a project page', lines: [
+      [0, 'One landing page, spread across every app you own.'], [4.6, 'Then someone asks how you got here.'], [9.2, 'Press the hotkey, drag, and it\u2019s captured.'], [14.3, 'Now it\u2019s all in one place, in order.'],
+      [19.2, 'The same pieces as a moodboard, or a canvas.'], [22.7, 'The team works in it together.'], [27.2, 'Share it as a design process.'], [29.3, 'Now one link answers the question.'], [36, 'And it has its own project page on the website.']] },
     rebound: { label: 'Rebound: a cancelled flight, from the alert to the trip fixed', lines: [
       [0, 'Day 1 in Lisbon. Everything is on track.'], [2.7, 'Then Hana\u2019s flight is cancelled.'], [5.7, 'What it breaks, most urgent first.'], [9.1, 'New flights, ranked by how much of the trip they save.'],
       [14.5, 'The messages are already drafted. Nothing sends until you approve.'], [19.6, 'Three plans sorted, and everyone knows.']] },
@@ -791,7 +790,7 @@
       const k = this.getAttribute('kind'), f = FILMS[k]; if (!f) return;
       if (!this.v) {
         const r = this.attachShadow({ mode: 'open' });
-        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=3" poster="./films/${k}.webp?v=2" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
+        r.innerHTML = `<style>${BASE} video{display:block;width:100%;height:auto;aspect-ratio:1648/1030;cursor:pointer}</style><video src="./films/${k}.mp4?v=4" poster="./films/${k}.webp?v=3" width="1648" height="1030" loop playsinline preload="${REDUCED ? 'none' : 'auto'}" aria-label="${f.label}"></video><div class="foot"><span>${f.lines[0][1]}</span><button type="button">Pause</button></div>`;
         const v = this.v = r.querySelector('video'), line = r.querySelector('span'), b = r.querySelector('button'); v.muted = true; this.auto = !REDUCED;
         const paint = () => { b.textContent = v.paused ? 'Play film' : 'Pause'; };
         const flip = () => { this.auto = v.paused; v.paused ? v.play().catch(() => {}) : v.pause(); };
