@@ -169,6 +169,7 @@
     const BW = 421, BH = 407, LIFE = 4300;
     const ic = (d) => `<svg viewBox="0 0 18 18">${d}</svg>`;
     const PEN = ic('<path d="M3.500 14.500l.8-3.200 7.800-7.800 2.400 2.400-7.800 7.800z"/>');
+    const LINK = ic('<path d="M7.600 10.400a2.600 2.600 0 0 0 3.700 0l2.400-2.400a2.600 2.600 0 0 0-3.700-3.700l-.9.900M10.400 7.600a2.600 2.600 0 0 0-3.700 0L4.300 10a2.600 2.600 0 0 0 3.700 3.700l.9-.9"/>');
     KINDS.capture = {
       label: 'A working model of the New Craft Society capture tool',
       hint: 'Your turn. Drag a box around anything on the board.',
@@ -211,7 +212,7 @@
         .pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;box-shadow:inset 0 0 0 1px #dededb;font-size:12.500px;font-weight:600;background:#f4f4f3;white-space:nowrap}
         .pill svg{width:13px;height:13px}
         .lab{font-size:11px;letter-spacing:.09em;color:#6b6b68;font-weight:600;margin:12px 0 7px}
-        .proc{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:12px;background:#efefee;box-shadow:inset 0 0 0 1px #dfdfdd}
+        .proc{text-align:left;display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:12px;background:#efefee;box-shadow:inset 0 0 0 1px #dfdfdd}
         .proc i,.th{border-radius:7px;background:#fff center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.proc i{width:38px;height:30px;flex:none}
         .pane b{font-weight:600;font-size:13.500px;display:block}.pane small{font-size:12px;color:#6b6b68}
         .on{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#2fb24c;flex:none}
@@ -230,6 +231,37 @@
         .pane input{flex:1;min-width:0;font:inherit;font-size:13px;padding:8px 11px;border:1px solid #cfcfcc;border-radius:9px;background:#fff;color:inherit}
         .pane form button{padding:0 14px;height:34px;border-radius:99px;background:#15150f;color:#fff;font-weight:600;font-size:12.500px}
         .rel{display:flex;gap:7px}.rel .th{flex:0 0 78px;height:62px}
+        button.proc:hover b,button.proc.hv b{text-decoration:underline;text-underline-offset:3px}
+        .full{position:absolute;inset:0;z-index:45;background:#151410;color:#e9e7e1;font-size:13px;line-height:1.4;display:flex;flex-direction:column;visibility:hidden;opacity:0;
+          clip-path:inset(0 0 0 calc(100% - 304px));transition:clip-path .5s cubic-bezier(.3,.8,.2,1),opacity .2s,visibility 0s .5s}
+        .full-on .full{visibility:visible;opacity:1;clip-path:inset(0);transition:clip-path .5s cubic-bezier(.3,.8,.2,1),opacity .2s}
+        .full .top{flex:none;margin:0;padding:0 10px}.full .ib{color:#c9c7c0}.full .ib:hover{background:#282725}.full .pill{background:#1b1a16;box-shadow:inset 0 0 0 1px #33322d;color:#e9e7e1}
+        .body{flex:1;min-height:0;position:relative;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#3a3934 transparent}
+        .tabs{flex:none;height:56px;border-top:1px solid #1f1e1a;display:flex;align-items:center;justify-content:center;gap:8px}
+        .tabs>div{display:flex;gap:2px;padding:4px;border-radius:99px;background:#1b1a16;box-shadow:inset 0 0 0 1px #2f2e29}
+        .tabs button{display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;font-size:12.500px;font-weight:600;color:#e9e7e1}.tabs button:hover{background:#22211d}
+        .tabs svg{width:14px;height:14px}.tabs button[aria-pressed=true]{background:#282725}.tabs.sm button:not([aria-pressed=true]) span{display:none}
+        .tabs .fs{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1b1a16;box-shadow:inset 0 0 0 1px #2f2e29}
+        .tl{width:min(690px,100% - 48px);margin:0 auto;padding:6px 0 30px}.sn{display:grid;grid-template-columns:minmax(0,1fr) 206px;column-gap:44px;align-items:center;margin-bottom:22px}
+        .sn h4{grid-column:1/-1;font-size:12px;font-weight:400;color:#a5a39c;letter-spacing:.03em;margin:0 0 7px}.sn h4 b{color:#f1efe9;font-weight:600;margin-right:8px}
+        .bxs{border-radius:12px;background:#1b1b19;box-shadow:inset 0 0 0 1px #24241f;overflow:hidden}.bxs img{display:block;width:100%;border-radius:4px}
+        .bxs.one img{border-radius:12px}.bxs.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.bxs.st{display:flex;gap:10px;padding:8px 10px 10px;overflow-x:auto;scrollbar-width:none}
+        .bxs figure{margin:0;flex:0 0 31%;font-size:10px;color:#96948c}.bxs figure img{height:86px;object-fit:cover;margin-top:3px}
+        .nte{position:relative;font-size:12.500px;color:#a5a39c}.nte::before{content:'';position:absolute;right:calc(100% + 6px);top:50%;width:32px;border-top:1px dashed #3a3934}
+        .nte button{color:#a5a39c;font-size:12.500px;padding:6px 0}.nte button:hover{color:#f1efe9}
+        .nte input{width:100%;font:inherit;font-size:13px;color:#f1efe9;background:#1b1a16;border:1px solid #4a4842;border-radius:8px;padding:8px 10px}
+        .sum{border:1px solid #2b2a26;border-radius:6px;padding:12px 13px;color:#dddbd4}.sum b{display:block;font-size:10.500px;line-height:1.3;letter-spacing:.09em;font-weight:500;color:#b5b3ab;margin-bottom:6px}
+        .sum p{position:relative;padding-left:12px;margin-top:5px;line-height:1.38}.sum p::before{content:'';position:absolute;left:1px;top:.6em;width:3px;height:3px;border-radius:50%;background:#77756d}
+        .mb{padding:4px 14px 24px}.mb>div:first-child{font-size:11px;letter-spacing:.1em;color:#8f8d85;margin-bottom:12px}.mb>div:first-child b{color:#dddbd4;font-weight:600;padding-right:10px;margin-right:10px;border-right:1px solid #3a3934}
+        .mb>div:first-child span{letter-spacing:.03em}.mas{columns:4;column-gap:9px}.mi{position:relative;break-inside:avoid;margin-bottom:9px;border-radius:9px;overflow:hidden}.mi img{display:block;width:100%}
+        .mi::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(12,11,8,.88));opacity:0;transition:opacity .2s}.mi span{position:absolute;left:11px;bottom:9px;z-index:1;opacity:0;transition:opacity .2s;font-size:11.500px;line-height:1.35;color:#c5c3bc}
+        .mi b{display:block;color:#fff;font-weight:600}.mi:hover::after,.mi:hover span,.mi.hv::after,.mi.hv span{opacity:1}
+        .cv{position:absolute;inset:0;overflow:hidden;background:#191917 radial-gradient(circle,#2b2b28 1px,transparent 1.300px) 0 0/18px 18px;cursor:grab}
+        .wd{position:absolute;left:0;top:0;transform-origin:0 0}.gp{position:absolute;padding:12px;border-radius:12px;border:1px dashed transparent}.gp:hover,.gp.hv{border-color:#45443e}
+        .gp em{position:absolute;left:0;bottom:calc(100% + 7px);font-style:normal;font-size:12px;font-weight:600;color:#2a2824;background:#e6e1da;border-radius:99px;padding:4px 11px;white-space:nowrap;opacity:0;transition:opacity .2s}.gp:hover em,.gp.hv em{opacity:1}
+        .gp div{display:grid;gap:8px}.gp img{display:block;width:124px;height:84px;object-fit:cover;border-radius:6px;position:relative;touch-action:none;cursor:grab}.gp img.up{z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.6);cursor:grabbing}
+        .zm{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;border-radius:9px;background:#1b1a16;box-shadow:inset 0 0 0 1px #2f2e29;font-size:11.500px;color:#b5b3ab}.zm button{display:grid;place-items:center;width:32px;height:30px;font-size:15px;color:#c9c7c0}.zm span{min-width:34px;text-align:center}
+        .s .tl{width:auto;margin:0 14px}.s .sn{grid-template-columns:1fr;margin-bottom:26px}.s .nte{margin-top:9px}.s .nte::before{display:none}.s .mas{columns:2}.s .full{clip-path:inset(0 0 0 calc(100% - 286px))}.s.full-on .full{clip-path:inset(0)}
         [hidden]{display:none!important}
         .ky{display:flex;align-items:center;gap:12px;margin-top:12px;font:400 14px/1.3 'IBM Plex Sans',sans-serif;color:rgba(0,0,0,.62)}
         .keys{display:flex;gap:5px}.keys i{font:500 13px/1 'IBM Plex Sans',sans-serif;color:#1a1815;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#fff;
@@ -242,21 +274,23 @@
           <span aria-hidden="true">${ic('<circle cx="8" cy="8" r="4.600"/><path d="M11.500 11.500L15 15"/>')}</span><span aria-hidden="true">${ic('<path d="M6.700 6.700a2.400 2.400 0 1 1 3.400 2.300c-.8.4-1.100.9-1.100 1.700M9 13.500v.1"/>')}</span><span class="dv"></span>
           <button type="button" class="plus" aria-label="New capture">${ic('<path d="M9 3.500v11M3.500 9h11"/>')}</button></div></div>
         <div class="pane"><div class="home"><div class="top"><button type="button" class="ib x" aria-label="Close">${ic('<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>')}</button><span class="sp"></span><span class="pill">+ New process</span></div>
-            <div class="lab" style="margin-top:0">CURRENT PROCESS</div><div class="proc"><i class="t0"></i><span><b>Landing</b><small>21 sessions &middot; Today, 1:20 AM</small></span><span class="on"></span></div>
+            <div class="lab" style="margin-top:0">CURRENT PROCESS</div><button type="button" class="proc go" aria-label="Open the Landing process"><i class="t0"></i><span><b>Landing</b><small>21 sessions &middot; Today, 1:20 AM</small></span><span class="on"></span></button>
             <div class="tree"><button type="button" class="ses"><span><b>Capture</b><small>1:20 AM</small><i class="on"></i></span><div class="ths"></div></button>
               <div class="old"><span><b>Untitled figma</b><small>2 captures &middot; 5:54 PM&ndash;5:55 PM &middot; Google Chrome</small></span><small>Aug&nbsp;26</small></div>
               <div class="old"><span><b>Google chrome</b><small>1 capture &middot; 3:19 AM &middot; Google Chrome</small></span><small>Aug&nbsp;26</small></div></div>
-            <div class="lab">ALL PROCESSES</div><div class="proc" style="background:none;box-shadow:none;padding:0"><i class="t0"></i><span><b>Landing</b><small>21 sessions</small></span></div><div class="sea"><span>${ic('<path d="M2.500 5a1 1 0 0 1 1-1h3.300l1.600 1.800h6.100a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/>')}${ic('<circle cx="9" cy="9" r="6.300"/><path d="M11.800 6.200L10 10l-3.800 1.800L8 8z"/>')}</span>Search anything</div></div>
-          <div class="det" hidden><div class="top"><button type="button" class="ib x" aria-label="Close">${ic('<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>')}</button><button type="button" class="pill bk" aria-label="Back to processes">${ic('<path d="M10 4L5 9l5 5"/>')}${ic('<path d="M3 8.500L9 3.500l6 5M4.800 7.500V14h8.400V7.500M7.600 14v-3.600h2.800V14"/>')}</button><span class="sp"></span><span class="pill">${ic('<rect x="4" y="8" width="10" height="7" rx="1.500"/><path d="M6.200 8V6a2.800 2.800 0 0 1 5.600 0v2"/>')}Share as</span><span class="ib" aria-hidden="true">${ic('<path d="M7.600 10.400a2.600 2.600 0 0 0 3.700 0l2.400-2.400a2.600 2.600 0 0 0-3.700-3.700l-.9.900M10.400 7.600a2.600 2.600 0 0 0-3.700 0L4.300 10a2.600 2.600 0 0 0 3.700 3.700l.9-.9"/>')}</span></div>
+            <div class="lab">ALL PROCESSES</div><button type="button" class="proc go" style="background:none;box-shadow:none;padding:0" aria-label="Open Landing, 21 sessions"><i class="t0"></i><span><b>Landing</b><small>21 sessions</small></span></button><div class="sea"><span>${ic('<path d="M2.500 5a1 1 0 0 1 1-1h3.300l1.600 1.800h6.100a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/>')}${ic('<circle cx="9" cy="9" r="6.300"/><path d="M11.800 6.200L10 10l-3.800 1.800L8 8z"/>')}</span>Search anything</div></div>
+          <div class="det" hidden><div class="top"><button type="button" class="ib x" aria-label="Close">${ic('<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>')}</button><button type="button" class="pill bk" aria-label="Back to processes">${ic('<path d="M10 4L5 9l5 5"/>')}${ic('<path d="M3 8.500L9 3.500l6 5M4.800 7.500V14h8.400V7.500M7.600 14v-3.600h2.800V14"/>')}</button><span class="sp"></span><span class="pill">${ic('<rect x="4" y="8" width="10" height="7" rx="1.500"/><path d="M6.200 8V6a2.800 2.800 0 0 1 5.600 0v2"/>')}Share as</span><span class="ib" aria-hidden="true">${LINK}</span></div>
             <div class="hd"><div><b>capture</b><small>CAPTURE &middot; 1:19 AM &middot; Aug 28 &middot; 5:18 AM</small></div><span class="pill">Iteration &#9662;</span><span class="pill">Iteration &#9662;</span></div>
             <div class="pic"></div><div class="drg">Drag the image out to Figma or Claude</div>
             <div class="wh"><div class="lab">WHY IT&rsquo;S HERE</div>${PEN}<span>&hellip;</span></div><p class="txt">A capture from this flow &mdash; the AI&rsquo;s &ldquo;why it&rsquo;s here&rdquo; summary lands in this space once analysis runs.</p>
             <div class="lab">COMMENTS</div><div class="cm">No comments yet &mdash; be the first.</div><form><input aria-label="Add a comment" placeholder="Add a comment&hellip;" autocomplete="off" maxlength="80"><button type="submit">Comment</button></form>
-            <div class="lab">RELATED CARDS</div><div class="rel"></div></div></div>`,
+            <div class="lab">RELATED CARDS</div><div class="rel"></div></div></div>
+        <div class="full" role="group" aria-label="The Landing process"><div class="top"><button type="button" class="ib fx" aria-label="Close">${ic('<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>')}</button><button type="button" class="pill hm" aria-label="Back to processes">${ic('<path d="M10 4L5 9l5 5"/>')}${ic('<path d="M3 8.500L9 3.500l6 5M4.800 7.500V14h8.400V7.500M7.600 14v-3.600h2.800V14"/>')}</button><button type="button" class="ib sh" aria-label="Shrink back to the panel">${ic('<path d="M3.500 6.500v-3h3M11.500 3.500h3v3M14.500 11.500v3h-3M6.500 14.500h-3v-3"/>')}</button><span class="sp"></span><span class="pill">${ic('<rect x="4" y="8" width="10" height="7" rx="1.500"/><path d="M6.200 8V6a2.800 2.800 0 0 1 5.600 0v2"/>')}Share as</span><span class="ib" aria-hidden="true">${LINK}</span></div>
+          <div class="body"></div><div class="tabs"><div><button type="button" data-v="tl" aria-label="Timeline">${ic('<path d="M3.500 5.500h11M3.500 9h11M3.500 12.500h11"/>')}<span>Timeline</span></button><button type="button" data-v="mb" aria-label="Moodboard">${ic('<path d="M2.500 5a1 1 0 0 1 1-1h3.300l1.600 1.800h6.100a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/>')}<span>Moodboard</span></button><button type="button" data-v="cv" aria-label="Canvas">${ic('<path d="M7 3.500l-1.500 11M12.500 3.500L11 14.500M3.500 7h11.500M3 11.500h11.500"/>')}<span>Canvas</span></button></div><span class="fs" aria-hidden="true">${ic('<circle cx="8" cy="8" r="4.600"/><path d="M11.500 11.500L15 15"/>')}</span></div></div>`,
       after: '<div class="ky"><button type="button" class="keys" aria-label="Capture, Command Shift 2"><i>&#8984;</i><i>&#8679;</i><i>2</i></button><span>The hotkey. Press it, then drag.</span></div>',
       make(h) {
         const st = h.stage, board = $(h, '.board'), mq = $(h, '.mq'), tool = $(h, '.tool'), rows = $(h, '.rows'), stk = $(h, '.stk'),
-          keys = $(h, '.keys'), pane = $(h, '.pane'), home = $(h, '.home'), det = $(h, '.det'), form = $(h, 'form');
+          keys = $(h, '.keys'), pane = $(h, '.pane'), home = $(h, '.home'), det = $(h, '.det'), form = $(h, 'form'), full = $(h, '.full'), body = $(h, '.body'), tabs = $(h, '.tabs');
         let k = 1, ox = 0, oy = 0, drag = null, timers = [], caps = [], n = 0;
         const imgs = BOARD.map(([f, x, y, w, hh]) => {
           const i = new Image(); i.src = A + 'ncs/' + f + '.webp' + V; i.alt = '';
@@ -305,7 +339,87 @@
           const rel = $(h, '.rel'); rel.textContent = ''; caps.slice(0, 3).forEach((x) => rel.appendChild(thumb(x, true)));
           h.say('One capture, with a space held for the summary.');
         };
-        const shut = () => st.classList.remove('panel-on');
+        const shut = () => st.classList.remove('panel-on', 'full-on');
+        // ---- the whole process: timeline, moodboard, canvas ----
+        // Sessions from before today are composed from the same eight images, and
+        // each change summary describes what differs between those two boards.
+        let past = null, notes = {}, zoom = 1, pan = [0, 0];
+        const comp = (w, hh, list) => {
+          const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w * 2; c.height = hh * 2; g.scale(2, 2); g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, w, hh);
+          list.forEach(([f, x, y, iw, ih]) => { const im = imgs[BOARD.findIndex((b) => b[0] === f)], z = Math.max(iw / im.naturalWidth, ih / im.naturalHeight), sw = iw / z, sh = ih / z; g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, iw, ih); });
+          return { src: c.toDataURL('image/jpeg', .88) };
+        };
+        const sessions = () => {
+          if (!past) {
+            const four = ['poppies', 'fern', 'photogram', 'vase'], asp = (f) => { const i = imgs[BOARD.findIndex((b) => b[0] === f)]; return i.naturalWidth / i.naturalHeight; };
+            const at = (names) => BOARD.filter((b) => names.includes(b[0])).map(([f, x, y, w, hh]) => [f, 12 + x * .48, 10 + y * .48, w * .48, hh * .48]);
+            let x = 14; const row = four.map((f) => { const w = 108 * asp(f), o = [f, x, 56, w, 108]; x += w + 20; return o; });
+            past = [
+              { n: 'Iteration #20', d: 'Aug 26', lab: 'Untitled figma', t: '5:54 PM', caps: [comp(226, 216, at(four)), comp(226, 216, at([...four, 'shell', 'glass', 'mucha']))],
+                sum: ['FROM ONE ROW TO A CLUSTER', 'Pink photogram enlarged, now anchoring the lower left', 'Even row broken into staggered heights', 'Three images added: a shell, a red glass vase, a floral panel'] },
+              { n: 'Iteration #19', d: 'Aug 26', lab: 'Google chrome', t: '3:19 AM', caps: [comp(x - 6, 220, row)],
+                sum: ['FROM SINGLE IMAGES TO ONE ROW', 'Same four plant studies, now on one board', 'All set to one height with even gaps', 'Light gray background carries over'] },
+              { n: 'Research', d: 'Aug 25', lab: 'Research', t: '4:02 PM', caps: four.map((f) => comp(170, 120, [[f, 85 - 50 * asp(f), 10, 100 * asp(f), 100]])) },
+            ];
+          }
+          return [{ n: 'Iteration #21', d: 'Aug 28', lab: 'Capture', t: '1:19 AM', caps, pend: true }, ...past];
+        };
+        const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+        const pic = (c) => { const i = new Image(); i.src = c.src; i.alt = ''; i.draggable = false; return i; };
+        const note = (s) => {
+          const n = el('div', 'nte');
+          if (s.sum) { n.className = 'nte sum'; n.append(el('b', '', s.sum[0]), ...s.sum.slice(1).map((x) => el('p', '', x))); return n; }
+          if (s.pend) { n.textContent = 'Change summary pending \u2014 it appears after this capture syncs.'; return n; }
+          const b = el('button', '', notes[s.n] || '+ Add note'); b.type = 'button'; n.append(b);
+          b.addEventListener('click', () => {
+            const f = el('input'); f.value = notes[s.n] || ''; f.maxLength = 90; f.setAttribute('aria-label', 'Note'); b.replaceWith(f); f.focus({ preventScroll: true });
+            const save = () => { if (!f.isConnected) return; notes[s.n] = f.value.trim(); b.textContent = notes[s.n] || '+ Add note'; f.replaceWith(b); };
+            f.addEventListener('blur', save); f.addEventListener('keydown', (e) => { if (e.key === 'Enter') f.blur(); e.stopPropagation(); });
+          });
+          return n;
+        };
+        const place = () => { const w = $(h, '.wd'); if (w) { w.style.transform = `translate(${pan[0]}px,${pan[1]}px) scale(${zoom})`; $(h, '.zm span').textContent = Math.round(zoom * 100) + '%'; } };
+        const VIEWS = {
+          tl() {
+            const t = el('div', 'tl'); let no = 30 + caps.length;
+            sessions().forEach((s) => {
+              const r = el('div', 'sn'), hd = el('h4'), k = s.caps.length, b = el('div', 'bxs ' + (k === 1 ? 'one' : k === 2 ? 'two' : 'st')); no -= k;
+              hd.append(el('b', '', s.n), `${s.d}\u2002GOOGLE CHROME`);
+              s.caps.forEach((c, i) => { if (k < 3) return b.append(pic(c)); const f = el('figure', '', String(no + i + 1)); f.append(pic(c)); b.append(f); });
+              r.append(hd, b, note(s)); t.append(r);
+            });
+            body.append(t); h.say('The full process, newest first, with what changed beside it.');
+          },
+          mb() {
+            const m = el('div', 'mb'), hd = el('div'), g = el('div', 'mas'); hd.append(el('b', '', 'LANDING'), el('span', '', 'Moodboard'));
+            sessions().forEach((s) => s.caps.forEach((c) => { const i = el('div', 'mi'), l = el('span'); l.append(el('b', '', 'capture'), `${s.lab} \u00b7 ${s.t}`); i.append(pic(c), l); g.append(i); }));
+            m.append(hd, g); body.append(m); h.say('The same captures as a moodboard.');
+          },
+          cv() {
+            const v = el('div', 'cv'), w = el('div', 'wd'), z = el('div', 'zm'), sm = st.classList.contains('s'), at = sm ? [[14, 60], [14, 330], [330, 60], [330, 330]] : [[60, 70], [410, 70], [740, 70], [410, 290]];
+            sessions().forEach((s, i) => { const g = el('div', 'gp'), q = el('div'); g.style.left = at[i][0] + 'px'; g.style.top = at[i][1] + 'px'; q.style.gridTemplateColumns = `repeat(${Math.min(2, s.caps.length)},124px)`; q.append(...s.caps.map(pic)); g.append(el('em', '', `${s.lab} \u00b7 ${s.caps.length}`), q); w.append(g); });
+            const bt = (t, l, d) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-label', l); b.addEventListener('click', () => { zoom = Math.max(.4, Math.min(1.6, zoom + d)); place(); }); return b; };
+            z.append(bt('\u2212', 'Zoom out', -.1), el('span'), bt('+', 'Zoom in', .1)); v.append(w, z); body.append(v); zoom = sm ? .52 : .87; pan = [0, 0]; place();
+            let d = null;
+            v.addEventListener('pointerdown', (e) => {
+              const im = e.target.tagName === 'IMG' ? e.target : null; if (e.button || e.target.closest('.zm') || (!im && e.pointerType !== 'mouse')) return;
+              d = { im, x: e.clientX, y: e.clientY, o: im ? [+im.dataset.x || 0, +im.dataset.y || 0] : pan }; v.setPointerCapture(e.pointerId); if (im) im.classList.add('up');
+            });
+            v.addEventListener('pointermove', (e) => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (d.im) shift(d.im, d.o[0] + dx / zoom, d.o[1] + dy / zoom); else { pan = [d.o[0] + dx, d.o[1] + dy]; place(); } });
+            const up = () => { if (d && d.im) d.im.classList.remove('up'); d = null; }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+            h.say('Or a canvas, with every capture free to move.');
+          },
+        };
+        const shift = (im, x, y) => { im.dataset.x = x; im.dataset.y = y; im.style.transform = `translate(${x}px,${y}px)`; };
+        const view = (v) => {
+          body.textContent = ''; body.scrollTop = 0; tabs.classList.toggle('sm', v !== 'tl'); $(h, '.fs').hidden = v !== 'mb';
+          $$(h, '.tabs [data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); VIEWS[v]();
+        };
+        const open = () => { st.classList.add('full-on'); view('tl'); };
+        const shrink = () => { st.classList.remove('full-on'); };
+        $$(h, '.go').forEach((b) => b.addEventListener('click', open)); $$(h, '.tabs [data-v]').forEach((b) => b.addEventListener('click', () => view(b.dataset.v)));
+        $(h, '.hm').addEventListener('click', () => { shrink(); panel(); }); $(h, '.sh').addEventListener('click', shrink); $(h, '.fx').addEventListener('click', () => shut());
+        full.addEventListener('keydown', (e) => { if (e.key === 'Escape') { shrink(); e.stopPropagation(); } });
         const pt = (e) => { const b = st.getBoundingClientRect(); return [Math.max(0, Math.min(b.width, e.clientX - b.left)), Math.max(0, Math.min(b.height, e.clientY - b.top))]; };
         const arm = () => { h.fresh(); shut(); tool.classList.remove('open'); aim(true); st.focus({ preventScroll: true }); };
 
@@ -324,7 +438,7 @@
           if (e.key === ' ') { capture({ x: 0, y: 0, w: h.w, h: st.clientHeight }); e.preventDefault(); }
         });
         st.addEventListener('pointerdown', (e) => {
-          if (e.composedPath().some((x) => x === tool || x === pane)) return;
+          if (e.composedPath().some((x) => x === tool || x === pane || x === full)) return;
           if (e.button || (e.pointerType !== 'mouse' && !st.classList.contains('aim'))) return;
           drag = pt(e); st.setPointerCapture(e.pointerId); st.focus({ preventScroll: true });
         });
@@ -348,8 +462,8 @@
             k = s ? Math.min(1, (w - 28) / BW) : Math.min(1.08, (w - 340) / BW); ox = s ? 14 : 38; oy = s ? 20 : Math.max(16, (st.clientHeight - BH * k) / 2 - 16);
             board.style.transform = `translate(${ox}px,${oy}px) scale(${k})`;
           },
-          release() { timers.forEach(clearTimeout); timers = []; stk.textContent = ''; aim(false); keys.classList.remove('hit'); tool.classList.remove('open'); $(h, '.ses').classList.remove('hv'); },
-          reset() { rows.textContent = ''; caps = []; n = 0; tool.classList.remove('has', 'open'); shut(); h.say('At rest it is one small square, over whatever you are working in.'); },
+          release() { timers.forEach(clearTimeout); timers = []; stk.textContent = ''; aim(false); keys.classList.remove('hit'); tool.classList.remove('open'); $$(h, '.hv').forEach((e) => e.classList.remove('hv')); h.cur.classList.remove('dn'); },
+          reset() { rows.textContent = ''; caps = []; n = 0; notes = {}; tool.classList.remove('has', 'open'); shut(); h.say('At rest it is one small square, over whatever you are working in.'); },
           async script() {
             await h.wait(1000);
             await h.to($(h, '.plus'), 900); tool.classList.add('open'); h.say('Hover, and it opens into its tools.');
@@ -362,7 +476,18 @@
             await h.to($(h, '.plus'), 700); tool.classList.add('open'); h.say('Hover again to see what you kept.'); await h.wait(1500);
             await h.to(rows.children[1], 500); await h.press(); panel(); await h.wait(1900);
             const ses = $(h, '.ses'); await h.to(ses, 700); ses.classList.add('hv'); await h.wait(300); await h.press(); ses.classList.remove('hv'); detail(caps[caps.length - 1]);
-            await h.wait(4200); shut(); await h.wait(500);
+            await h.wait(2800);
+            await h.to($(h, '.bk'), 650); await h.press(); panel(); await h.wait(700);
+            const go = $(h, '.go'); await h.to(go, 550); go.classList.add('hv'); await h.wait(250); await h.press(); go.classList.remove('hv'); open(); await h.wait(2300);
+            const far = Math.min(body.scrollHeight - body.clientHeight, 420); await h.move(h.w * .5, st.clientHeight * .5, 400); await h.tween(1900, (e) => { body.scrollTop = far * e; }); await h.wait(1500);
+            const tab = (v) => $(h, `.tabs [data-v=${v}]`);
+            await h.to(tab('mb'), 650); await h.press(); view('mb'); await h.wait(700);
+            const mi = $$(h, '.mi')[2]; await h.to(mi, 600); mi.classList.add('hv'); await h.wait(1700); mi.classList.remove('hv');
+            await h.to(tab('cv'), 650); await h.press(); view('cv'); await h.wait(700);
+            const gp = $$(h, '.gp')[1], im = gp.querySelector('img:last-child'); await h.to(im, 650); gp.classList.add('hv'); await h.wait(300); h.cur.classList.add('dn'); im.classList.add('up');
+            const [cx, cy] = h.at, gx = h.w < 600 ? 60 : 130, gy = h.w < 600 ? -70 : 150;
+            await h.tween(1000, (e) => { shift(im, gx * e / zoom, gy * e / zoom); h.at = [cx + gx * e, cy + gy * e]; h.cur.style.transform = `translate(${h.at[0] - 3}px,${h.at[1] - 2}px)`; });
+            h.cur.classList.remove('dn'); im.classList.remove('up'); gp.classList.remove('hv'); await h.wait(2200); shut(); await h.wait(500);
           },
         };
       },
