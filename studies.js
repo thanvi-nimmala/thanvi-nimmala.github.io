@@ -1,4 +1,4 @@
-// Two of her 2026 studies, running live: Motion Grid and Letter Field.
+// Two of her 2026 studies, running live: Motion Grid and Fern Field.
 //
 // The drawings, colours and timing are hers, carried over unchanged from
 // the originals. What is added is what a page needs: a pause, a still frame for
@@ -283,7 +283,7 @@
     });
   };
 
-  // ---------------------------------------------------------- Letter Field
+  // ---------------------------------------------------------- Fern Field
   const letters = (host) => {
     const box = host.stage;
     box.className = 's letters';
@@ -297,7 +297,7 @@
       return lerp(face(Z), face(Z + 1), w);
     };
     const WORD = (host.getAttribute('word') || 'FERN').toUpperCase(), FG = '#20331a';
-    box.setAttribute('aria-label', `Letter Field, the word ${WORD} repeating in drifting clusters over a grainy green and sand gradient`);
+    box.setAttribute('aria-label', `Fern Field, the word ${WORD} repeating in drifting clusters over a grainy green and sand gradient`);
     const BLOBS = [
       { c: '74,104,56', a: .55, rf: .75, sx: .30, sy: .28, seed: 1.3 },    // mid green
       { c: '44,74,40', a: .55, rf: .60, sx: .62, sy: .55, seed: 7.1 },     // deep green
@@ -350,7 +350,7 @@
 
   const KIND = {
     grid: { make: grid, name: 'Motion Grid', meta: 'Canvas, 2026', at: 4 },
-    letters: { make: letters, name: 'Letter Field', meta: 'Canvas, 2026', at: 6,
+    letters: { make: letters, name: 'Fern Field', meta: 'Canvas, 2026', at: 6,
       tip: '<span class="hov">Move over it to gather the letters.</span><span class="tap">Touch it to gather the letters.</span>' }
   };
 
