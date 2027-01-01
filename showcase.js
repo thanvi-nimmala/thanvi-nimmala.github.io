@@ -18,7 +18,7 @@
   window.__showcaseInit = true;
 
   // Two shelves. Work is the hired-designer case: a brief, a team, a result.
-  // Archive is the work that answers to nobody, made because it was interesting.
+  // Play is the work that answers to nobody, made because it was interesting.
   // They share the rail and the grid; only the list changes.
   const WORK = [
     // Each card shows the thing itself rather than a cover: the ones that are
@@ -43,7 +43,19 @@
       // and the route a driver claims on their phone, one order apart
       media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=2' } }
   ];
-  const ARCHIVE = [
+  const PLAY = [
+    { title: 'Motion Grid', blurb: 'twenty small drawings that never hold still',
+      // the blueprint tile
+      accent: '#182150', year: '2026', page: 'grid', skills: [], tags: ['Motion', 'Canvas'],
+      media: { kind: 'image', ar: 1.5, src: './studies/card-grid.webp?v=1' } },
+    { title: 'Hands', blurb: 'five reaching arms typed out in ASCII',
+      // the deepest pink, where the gradient ends
+      accent: '#c60a50', year: '2026', page: 'hands', skills: [], tags: ['ASCII', 'Motion'],
+      media: { kind: 'image', ar: 1.5, src: './studies/card-hands.webp?v=1' } },
+    { title: 'Letter Field', blurb: 'three letters that gather around your cursor',
+      // the forest green the letters are set in
+      accent: '#20331a', year: '2026', page: 'letters', skills: [], tags: ['Typography', 'Motion'],
+      media: { kind: 'image', ar: 1.5, src: './studies/card-letters.webp?v=1' } },
     { title: 'Cyberfem Networks', blurb: 'an exhibition that could only exist on the web',
       accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
@@ -53,18 +65,6 @@
       accent: '#541010', year: '2025', page: 'quilt', skills: [],
       tags: ['Net art', 'CSS'],
       media: { kind: 'image', ar: 1.5, src: './quilt/card-quilt.webp?v=1' } },
-    { title: 'Greenhouse', blurb: 'a TEDxRutgers conference grown out of one orchid',
-      // Selva, the deep green she named in the project's own colour sheet
-      accent: '#014921', year: '2024', page: 'ghs', skills: ['brand'],
-      tags: ['Brand identity', 'Print'],
-      // the title plate as it ran: the mark on the left, the drawn wordmark on
-      // the right, letterboxed the way the slide itself is
-      media: { kind: 'image', ar: 1.5, src: './ghs/card-greenhouse.webp?v=1' } },
-    { title: 'Wayfinder', blurb: 'a TEDxRutgers conference you send a postcard from',
-      // the red of the speaker postmark, sampled from the announcement posts
-      accent: '#860a17', year: '2023', page: 'way', skills: ['brand'],
-      tags: ['Illustration', 'Print'],
-      media: { kind: 'image', ar: 1.5, src: './way/card-wayfinder.webp?v=1' } },
     { title: 'Mesh', blurb: 'a poster built from one blend and one mirror',
       // the red-violet of the blend where it runs densest
       accent: '#9c3f8c', year: '2022', page: 'mesh', skills: [],
@@ -83,13 +83,13 @@
     { k: 'research', t: 'Research' },
     { k: 'a11y', t: 'Accessibility' }
   ];
-  const ALL = WORK.concat(ARCHIVE);
-  const SHELF = { work: WORK, archive: ARCHIVE };
+  const ALL = WORK.concat(PLAY);
+  const SHELF = { work: WORK, play: PLAY };
 
   const SECTIONS = [
     { t: 'Work', href: '#top', view: 'work' },
     { t: 'About', href: '#about' },
-    { t: 'Archive', href: '#archive', view: 'archive' },
+    { t: 'Play', href: '#play', view: 'play' },
     { t: 'R\u00e9sum\u00e9', href: '#resume' }
   ];
   const LINKS = [
@@ -97,7 +97,7 @@
     { t: 'LinkedIn', href: 'https://www.linkedin.com/in/thanvi-nimmala/', ext: true }
   ];
 
-  const st = { filter: 'all', hover: null, el: null, accent: null, scroll: { work: 0, archive: 0 } };
+  const st = { filter: 'all', hover: null, el: null, accent: null, scroll: { work: 0, play: 0 } };
   window.__stage = st;
 
   // The hash is the authority, not a DOM marker: hashchange fires before the
@@ -105,11 +105,11 @@
   // and the landing would sit over the next one until the next frame. These are
   // the same values the page component treats as home.
   const HOME = ['', '#', '#top', '#work'];
-  // #play is the old name for this shelf; links sent before the rename still work
-  const ARCHIVE_HASH = ['#archive', '#play'];
+  // #archive was this shelf's name for a while; links sent then still work
+  const PLAY_HASH = ['#play', '#archive'];
   // which shelf a hash puts on the stage, or null for a view the runtime owns
   const shelfOf = (h) =>
-    HOME.includes(h) ? 'work' : ARCHIVE_HASH.includes(h) ? 'archive' : null;
+    HOME.includes(h) ? 'work' : PLAY_HASH.includes(h) ? 'play' : null;
 
   // ---- build ---------------------------------------------------------------
 
