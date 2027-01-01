@@ -56,6 +56,10 @@
       accent: '#8a1f6a', year: '2025', page: 'net', skills: [], tags: ['Curation', 'Net art'],
       media: { kind: 'video', ar: 1.5, src: './netart/card-netart.mp4?v=4',
                poster: './netart/card-netart-poster.webp?v=4' } },
+    { title: "What's in my purse????",
+      // the patent oxblood of the bag
+      accent: '#8c0f38', year: '2025', page: 'purse', skills: [], tags: ['Net art', '3D'],
+      media: { kind: 'image', ar: 1.5, src: './purse/card-purse.webp?v=1' } },
     { title: 'Quilt', blurb: 'eighteen patches sewn out of CSS gradients',
       // the oxblood every patch is cut from
       accent: '#541010', year: '2025', page: 'quilt', skills: [],
