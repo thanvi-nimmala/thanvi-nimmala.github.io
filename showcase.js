@@ -48,11 +48,7 @@
       // the blueprint tile
       accent: '#182150', year: '2026', page: 'grid', skills: [], tags: ['Motion', 'Canvas'],
       media: { kind: 'image', ar: 1.5, src: './studies/card-grid.webp?v=1' } },
-    { title: 'Hands', blurb: 'five reaching arms typed out in ASCII',
-      // the deepest pink, where the gradient ends
-      accent: '#c60a50', year: '2026', page: 'hands', skills: [], tags: ['ASCII', 'Motion'],
-      media: { kind: 'image', ar: 1.5, src: './studies/card-hands.webp?v=1' } },
-    { title: 'Letter Field', blurb: 'three letters that gather around your cursor',
+    { title: 'Letter Field', blurb: 'a word that gathers around your cursor',
       // the forest green the letters are set in
       accent: '#20331a', year: '2026', page: 'letters', skills: [], tags: ['Typography', 'Motion'],
       media: { kind: 'image', ar: 1.5, src: './studies/card-letters.webp?v=1' } },
