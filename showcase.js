@@ -44,11 +44,11 @@
       media: { kind: 'image', ar: 1.5, src: './eco/card-ecobites.webp?v=2' } }
   ];
   const PLAY = [
-    { title: 'Motion Grid', blurb: 'twenty small drawings that never hold still',
+    { title: 'Motion Grid',
       // the blueprint tile
       accent: '#182150', year: '2026', page: 'grid', skills: [], tags: ['Motion', 'Canvas'],
       media: { kind: 'image', ar: 1.5, src: './studies/card-grid.webp?v=1' } },
-    { title: 'Fern Field', blurb: 'a word that gathers around your cursor',
+    { title: 'Fern Field',
       // the forest green the letters are set in
       accent: '#20331a', year: '2026', page: 'letters', skills: [], tags: ['Typography', 'Motion'],
       media: { kind: 'image', ar: 1.5, src: './studies/card-letters.webp?v=1' } },
@@ -61,7 +61,7 @@
       accent: '#541010', year: '2025', page: 'quilt', skills: [],
       tags: ['Net art', 'CSS'],
       media: { kind: 'image', ar: 1.5, src: './quilt/card-quilt.webp?v=1' } },
-    { title: 'Mesh', blurb: 'a poster built from one blend and one mirror',
+    { title: 'Mesh',
       // the red-violet of the blend where it runs densest
       accent: '#9c3f8c', year: '2022', page: 'mesh', skills: [],
       tags: ['Typography', 'Poster'],
@@ -285,7 +285,7 @@
       a.href = '#' + p.page;
       a.dataset.i = i;
       a.querySelectorAll('.lx-pills span').forEach((el2, n) => { el2.textContent = p.tags[n]; });
-      a.querySelector('.lx-title').textContent = p.title + ': ' + p.blurb;
+      a.querySelector('.lx-title').textContent = p.blurb ? p.title + ': ' + p.blurb : p.title;
       a.querySelector('.lx-year').textContent = p.year;
       // the page's accent follows whichever project is under the pointer
       // Safari wants the property as well as the attribute before it will autoplay,
